@@ -27,3 +27,7 @@ Copy `.env.example` to `.env.local`, set the approved email address and any appl
 - Review the copy, then remove the preview’s `noindex` directive and rebuild for release.
 
 See [design decisions](DESIGN.md) and the [work log](WORKLOG.md).
+
+## GitHub Pages
+
+The GitHub Actions workflow builds and deploys the site when main is updated or when the workflow is run manually. Select GitHub Actions as the repository Pages source. The workflow builds for the /visa-advise/ subpath. The default local build uses the root path.

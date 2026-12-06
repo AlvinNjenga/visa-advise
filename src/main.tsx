@@ -8,7 +8,7 @@ const photoSource = 'https://commons.wikimedia.org/wiki/File:Palace_of_Westminst
 
 function Brand() {
   return <a className="brand" href="#home" aria-label={brand + ' home'}>
-    <img src="/emblem.jpg" alt="" width="52" height="42" />
+    <img src={import.meta.env.BASE_URL + 'emblem.jpg'} alt="" width="52" height="42" />
     <span>Visa <b>Advise</b> Us</span>
   </a>;
 }
@@ -55,7 +55,7 @@ function Hero({ resetEnquiry }: { resetEnquiry: () => void }) {
       </div>
       <figure className="hero-figure">
         <div className="hero-photo">
-          <img src="/westminster.jpg" alt="The Palace of Westminster and Elizabeth Tower overlooking the Thames" width="1280" height="853" fetchPriority="high" />
+          <img src={import.meta.env.BASE_URL + 'westminster.jpg'} alt="The Palace of Westminster and Elizabeth Tower overlooking the Thames" width="1280" height="853" fetchPriority="high" />
         </div>
         <figcaption><span>Westminster, London</span><a href={photoSource}>Photo © Colin / Wikimedia Commons</a></figcaption>
       </figure>
@@ -123,7 +123,7 @@ function About() {
         <p>We explain what we can help with and where more information may be needed, so you can make informed decisions at each stage.</p>
       </div>
       <figure className="hero-figure nairobi-figure">
-        <img src="/nairobi.jpg" width="612" height="408" loading="lazy" decoding="async" alt="Pedestrians and traffic at a palm-lined intersection in central Nairobi" />
+        <img src={import.meta.env.BASE_URL + 'nairobi.jpg'} width="612" height="408" loading="lazy" decoding="async" alt="Pedestrians and traffic at a palm-lined intersection in central Nairobi" />
         <figcaption>
           <span>Central Nairobi, Kenya</span>
         </figcaption>
