@@ -1,4 +1,4 @@
-# Visa Advise Us
+# Visa Advise Me
 
 A local design preview for a UK visa guidance landing page.
 
@@ -21,7 +21,7 @@ Copy `.env.example` to `.env.local`, set the approved email address and any appl
 
 ## Before publishing
 
-- Confirm the trading name and approve matching artwork. The supplied logo says “Visa Advice Me”, while the brief says “Visa Advise Us”.
+- Confirm the trading name and approve matching artwork. The supplied logo says “Visa Advice Me”, while the brief says “Visa Advise Me”.
 - Verify the organisation’s authorisation and permitted service scope, including how it handles prior refusals, and approve any required disclosure. [IAA adviser registration guidance](https://www.gov.uk/government/publications/iaa-adviser-registration-explained/iaa-adviser-registration-explained)
 - Set verified contact details, approve the privacy policy and terms, and either configure the social link or remove its placeholder.
 - Review the copy, then remove the preview’s `noindex` directive and rebuild for release.

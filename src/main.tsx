@@ -9,7 +9,7 @@ const photoSource = 'https://commons.wikimedia.org/wiki/File:Palace_of_Westminst
 function Brand() {
   return <a className="brand" href="#home" aria-label={brand + ' home'}>
     <img src={import.meta.env.BASE_URL + 'emblem.jpg'} alt="" width="52" height="42" />
-    <span>Visa <b>Advise</b> Us</span>
+    <span>Visa <b>Advise</b> Me</span>
   </a>;
 }
 
@@ -119,7 +119,7 @@ function About() {
         <p className="section-label">About us</p>
         <h2>Guidance built around your circumstances.</h2>
         <p className="office-location">Our office is in Nairobi, Kenya.</p>
-        <p>Visa Advise Us exists to make the UK visa process easier to understand. We listen to your plans, explain the requirements in plain English and help you work through the evidence relevant to your situation.</p>
+        <p>{brand} exists to make the UK visa process easier to understand. We listen to your plans, explain the requirements in plain English and help you work through the evidence relevant to your situation.</p>
         <p>We explain what we can help with and where more information may be needed, so you can make informed decisions at each stage.</p>
       </div>
       <figure className="hero-figure nairobi-figure">

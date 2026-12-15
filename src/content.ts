@@ -1,4 +1,4 @@
-export const brand = 'Visa Advise Us';
+export const brand = 'Visa Advise Me';
 
 export const contact = {
   email: import.meta.env.VITE_CONTACT_EMAIL?.trim(),
