@@ -1,10 +1,9 @@
-export function assessmentEmail(data: FormData, recipient: string, topic?: string) {
+export function assessmentEmail(data: FormData, recipient: string) {
   const field = (name: string) => String(data.get(name) ?? '').trim() || 'Not provided';
   const rows = [
     ['Full name', field('Name')],
     ['Email', field('Email')],
     ['Phone', field('Phone')],
-    ...(topic ? [['Service', topic]] : []),
     ['Application type', field('Application')],
     ['Travel date', field('Travel date')],
     ['Reason for travelling', field('Purpose')],

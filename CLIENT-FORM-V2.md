@@ -1,8 +1,16 @@
 # Automatic assessment enquiries
 
-Proposed additional cost is £0 per month within free allowances. Existing domain and mailbox charges continue. No live changes are required to test the current mailto version.
+## Selected approach — Zoho Forms Free
 
-## Recommendation
+The website keeps the React fields and review screen. The final action posts only the eight assessment fields plus Zoho’s three empty metadata inputs to the EU endpoint from the supplied HTML export. All enquiries start with an initial assessment. Zoho controls the response page. The email draft remains available as an alternative.
+
+If Zoho fields change, compare the new HTML export with src/zoho.ts before release. Preserve the exact choice strings, repeated Checkbox keys and English dd-MMM-yyyy dates. No iframe, API key or build variable is needed.
+
+Before publishing, verify that HTML submissions are enabled and the Zoho New Record notification targets info@visaadviseme.co.uk with the applicant’s email as Reply-To. Test an authorised dummy entry, confirmation page and inbox delivery. Check spam controls, privacy wording, access and retention. Zoho’s embedded CAPTCHA is unavailable with this export.
+
+## Earlier alternative — custom backend
+
+### Architecture
 
 Keep GitHub for source control, Hostinger for registration and DNS, and Zoho for incoming mail. Use Cloudflare Pages for the site, a Pages Function for POST /api/assessment and Resend for one transactional message per enquiry. This preserves the review screen and avoids giving the website mailbox access.
 
@@ -11,7 +19,7 @@ Keep GitHub for source control, Hostinger for registration and DNS, and Zoho for
 - [Cloudflare Email Sending](https://developers.cloudflare.com/email-service/get-started/send-emails/) is a free alternative for [verified recipients](https://developers.cloudflare.com/email-service/) if switching DNS to Cloudflare is acceptable. It is in beta and free sending excludes arbitrary client addresses.
 - [Zoho Forms Free](https://help.zoho.com/portal/en/kb/forms/faqs-frequently-asked-questions/general/articles/what-are-the-benefits-that-i-can-enjoy-in-free-plan) offers 500 submissions monthly with required branding. Consider it if avoiding custom backend maintenance outweighs preserving the exact experience.
 
-## Rollout
+### Alternative rollout
 
 1. Connect a Cloudflare Pages preview to the GitHub repository. Build with npm run build and publish dist. Test on the preview URL before switching traffic.
 2. Verify a dedicated sender such as enquiries@notify.visaadviseme.co.uk using the DNS records Resend provides. Leave all existing Zoho MX, SPF, DKIM and DMARC records intact. Store a sending-only API key in server secrets, never in VITE variables.

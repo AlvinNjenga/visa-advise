@@ -4,6 +4,7 @@ import { ArrowDown, ArrowRight, Check, Menu, Minus, Plus, X } from 'lucide-react
 import { brand, contact, faqs, fees, nav, principles, services, steps } from './content';
 import './styles.css';
 import { assessmentEmail } from './assessmentEmail';
+import { zohoAction, zohoFields, flags } from './zoho';
 
 const photoSource = 'https://commons.wikimedia.org/wiki/File:Palace_of_Westminster_from_the_dome_on_Methodist_Central_Hall.jpg';
 
@@ -171,21 +172,19 @@ const whatsappUrl = 'https://wa.me/' + contact.whatsapp.replace(/\D/g, '');
 function AssessmentForm({ selected }: { selected?: string }) {
   const route = services.find(s => s.id === selected)?.title;
   const [answers, setAnswers] = useState<FormData>();
-  const topic = fees.find(item => item.id === selected)?.title;
-  const draft = answers && assessmentEmail(answers, contact.email, topic);
+  const draft = answers && assessmentEmail(answers, contact.email);
   useEffect(() => setAnswers(undefined), [selected]);
-  const flags = ['I’ve had a visa refusal', 'I have a tight deadline', 'I have a complex immigration history or other exceptional circumstances'];
-  return <form className="intake" onSubmit={event => {
-    event.preventDefault();
-    setAnswers(new FormData(event.currentTarget));
-    event.currentTarget.scrollIntoView({ block: 'start' });
-  }}>
+  return <div className="intake">
     <h3>Before your assessment</h3>
-    <p>{draft ? 'Check your answers, then open your email app and press Send to finish.' : 'You’ll review your answers before sending them from your email app.'}</p>
-    <div hidden={!!answers}>
+    <p>{draft ? 'Check your answers before submitting your initial assessment enquiry through Zoho Forms.' : 'You’ll review your answers before submitting your enquiry.'}</p>
+    <form hidden={!!answers} onSubmit={event => {
+      event.preventDefault();
+      setAnswers(new FormData(event.currentTarget));
+      event.currentTarget.parentElement?.scrollIntoView({ block: 'start' });
+    }}>
       <div className="grid gap-5 sm:grid-cols-2">
-        <label className="sm:col-span-2">Full name<input name="Name" autoComplete="name" required pattern=".*\S.*" /></label>
-        <label>Email address<input name="Email" type="email" autoComplete="email" required /></label>
+        <label className="sm:col-span-2">Full name<input name="Name" maxLength={255} autoComplete="name" required pattern=".*\S.*" /></label>
+        <label>Email address<input name="Email" maxLength={255} type="email" autoComplete="email" required /></label>
         <label>Phone with country code<input name="Phone" type="tel" autoComplete="tel" placeholder="+254 712 345 678" required pattern="\+?(?: *[0-9]){7,15} *" title="Enter 7 to 15 digits with optional spaces and a leading +" /></label>
         <label>Application type
           <select key={route || 'general'} name="Application" required defaultValue={route || ''}>
@@ -210,23 +209,24 @@ function AssessmentForm({ selected }: { selected?: string }) {
       </label>
       <p>Up to 500 characters. Leave out passport numbers and financial details.</p>
       <button className="button">Review answers <ArrowRight size={18} /></button>
-    </div>
-    {draft && <div>
+    </form>
+    {answers && draft && <form action={zohoAction} method="post" encType="multipart/form-data" acceptCharset="UTF-8">
+      {zohoFields(answers).map(([name, value], i) => <input key={i} type="hidden" name={name} value={value} />)}
       <dl>{draft.rows.map(([key, value]) => <div key={key} className="border-b border-line py-3">
         <dt className="font-semibold">{key}</dt>
         <dd className="whitespace-pre-wrap wrap-anywhere">{value}</dd>
       </div>)}</dl>
       <div className="flex flex-wrap items-center gap-5">
-        <a className="button" href={draft.href}>Open email draft <ArrowRight size={18} /></a>
+        <button className="button" type="submit">Submit enquiry <ArrowRight size={18} /></button>
         <button className="text-sm underline" type="button" onClick={() => setAnswers(undefined)}>Edit answers</button>
       </div>
       <details className="mt-5 text-sm">
-        <summary className="cursor-pointer">Email didn’t open or some answers are missing?</summary>
-        <p>Copy the text below into an email to {contact.email}.</p>
+        <summary className="cursor-pointer">Prefer to send your answers by email?</summary>
+        <p><a className="underline" href={draft.href}>Open an email draft</a> or copy the text below into an email to {contact.email}.</p>
         <textarea aria-label="Email text to copy" readOnly rows={8} onFocus={e => e.target.select()} value={draft.body} />
       </details>
-    </div>}
-  </form>;
+    </form>}
+  </div>;
 }
 
 function Contact({ selected }: { selected?: string }) {
