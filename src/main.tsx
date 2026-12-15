@@ -177,7 +177,7 @@ function Footer() {
         <p className="placeholder">Nairobi, Kenya<br />London, United Kingdom</p>
         <FooterLink label={'WhatsApp ' + contact.whatsapp} href={whatsappUrl} />
         <FooterLink label={contact.email || 'Email'} href={contact.email ? 'mailto:' + contact.email : undefined} />
-        <FooterLink label={contact.phone || 'Phone'} href={contact.phone ? 'tel:' + contact.phone.replace(/[\s()-]/g, '') : undefined} />
+        {contact.phone && <FooterLink label={contact.phone} href={'tel:' + contact.phone.replace(/[\s()-]/g, '')} />}
       </div>
     </div>
     <div className="footer-base">
