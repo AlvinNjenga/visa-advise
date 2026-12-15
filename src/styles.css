@@ -88,7 +88,7 @@ a, button, summary { -webkit-tap-highlight-color: transparent; }
 .fee-options li { @apply flex items-start gap-3; }
 .fee-options li svg { @apply mt-1 shrink-0 text-ink; }
 .fee-options .inline-link { @apply mt-auto self-start; }
-.upload-fee { @apply mt-9 bg-paper px-6 py-5 leading-relaxed; }
+.fee-notes { @apply mt-9 space-y-2 bg-paper px-6 py-5 leading-relaxed; }
 .timeline { @apply mt-10 grid grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-4; }
 .timeline li { @apply border-t border-line pt-5; }
 .step-number { @apply mb-4 block font-display text-4xl text-red; }

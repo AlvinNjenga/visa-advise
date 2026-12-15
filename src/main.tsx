@@ -112,7 +112,10 @@ function Pricing({ selectService }: { selectService: (id: string) => void }) {
         </a>
       </article>)}
     </div>
-    <p className="upload-fee"><strong>Document uploading</strong> is available for an additional charge.</p>
+    <div className="fee-notes">
+      <p>Fees for more complex applications may be higher depending on your circumstances.</p>
+      <p><strong>Document uploading</strong> is available for an additional charge.</p>
+    </div>
   </section>;
 }
 
