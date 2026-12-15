@@ -149,3 +149,15 @@ details[open] .open-icon { display: block; }
   .hero-copy { animation: none; }
   *, *::before, *::after { transition-duration: 0s !important; }
 }
+
+.contact-section .contact-copy { @apply self-start; }
+.intake { @apply min-w-0 bg-paper p-5 text-ink sm:p-10; }
+.intake h3 { @apply font-display text-3xl; }
+.intake p { @apply mt-2 mb-6 text-sm text-muted; }
+.intake label:not(:has([type=checkbox])) { @apply block min-w-0 font-semibold; }
+.intake :is(input:not([type=checkbox]), select, textarea) {
+  @apply mt-2 block min-h-12 w-full min-w-0 border border-[#8392a3] bg-white px-3 py-2 font-normal;
+}
+.intake input[type=checkbox] { @apply mt-1 size-5 shrink-0 accent-red; }
+.intake button { @apply cursor-pointer; }
+.intake dl { @apply mb-6; }

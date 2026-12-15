@@ -1,8 +1,9 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { ArrowDown, ArrowRight, Check, Menu, Minus, Plus, X } from 'lucide-react';
 import { brand, consulting, contact, faqs, fees, nav, principles, services, steps } from './content';
 import './styles.css';
+import { assessmentEmail } from './assessmentEmail';
 
 const photoSource = 'https://commons.wikimedia.org/wiki/File:Palace_of_Westminster_from_the_dome_on_Methodist_Central_Hall.jpg';
 
@@ -180,21 +181,84 @@ function Faq() {
 
 const whatsappUrl = 'https://wa.me/' + contact.whatsapp.replace(/\D/g, '');
 
+function AssessmentForm({ selected }: { selected?: string }) {
+  const route = services.find(s => s.id === selected)?.title;
+  const [answers, setAnswers] = useState<FormData>();
+  const topic = [...fees, consulting].find(item => item.id === selected)?.title;
+  const draft = answers && assessmentEmail(answers, contact.email, topic);
+  useEffect(() => setAnswers(undefined), [selected]);
+  const flags = ['I’ve had a visa refusal', 'I have a tight deadline', 'I have a complex immigration history or other exceptional circumstances'];
+  return <form className="intake" onSubmit={event => {
+    event.preventDefault();
+    setAnswers(new FormData(event.currentTarget));
+    event.currentTarget.scrollIntoView({ block: 'start' });
+  }}>
+    <h3>Before your assessment</h3>
+    <p>{draft ? 'Check your answers, then open your email app and press Send to finish.' : 'You’ll review your answers before sending them from your email app.'}</p>
+    <div hidden={!!answers}>
+      <div className="grid gap-5 sm:grid-cols-2">
+        <label className="sm:col-span-2">Full name<input name="Name" autoComplete="name" required pattern=".*\S.*" /></label>
+        <label>Email address<input name="Email" type="email" autoComplete="email" required /></label>
+        <label>Phone with country code<input name="Phone" type="tel" autoComplete="tel" placeholder="+254 712 345 678" required pattern="\+?(?: *[0-9]){7,15} *" title="Enter 7 to 15 digits with optional spaces and a leading +" /></label>
+        <label>Application type
+          <select key={route || 'general'} name="Application" required defaultValue={route || ''}>
+            <option value="" disabled>Choose a route</option>
+            {services.map(s => <option key={s.id}>{s.title}</option>)}
+            <option>Other</option><option>Not sure yet</option>
+          </select>
+        </label>
+        <label>Travel date (optional)<input type="date" name="Travel date" /></label>
+        <label className="sm:col-span-2">Why are you travelling to the UK?
+          <input name="Purpose" required pattern=".*\S.*" maxLength={200} placeholder="For example, to attend my sister’s wedding" />
+        </label>
+      </div>
+      <fieldset className="my-6">
+        <legend className="font-semibold">Do any of these apply? Tick all that fit.</legend>
+        {flags.map(flag => <label key={flag} className="mt-3 flex items-start gap-3">
+          <input type="checkbox" name="Circumstances" value={flag} />{flag}
+        </label>)}
+      </fieldset>
+      <label>Short message (optional)
+        <textarea name="Message" rows={3} maxLength={500} placeholder="Include any deadline or question you’d like us to consider." />
+      </label>
+      <p>Up to 500 characters. Leave out passport numbers and financial details.</p>
+      <button className="button">Review answers <ArrowRight size={18} /></button>
+    </div>
+    {draft && <div>
+      <dl>{draft.rows.map(([key, value]) => <div key={key} className="border-b border-line py-3">
+        <dt className="font-semibold">{key}</dt>
+        <dd className="whitespace-pre-wrap wrap-anywhere">{value}</dd>
+      </div>)}</dl>
+      <div className="flex flex-wrap items-center gap-5">
+        <a className="button" href={draft.href}>Open email draft <ArrowRight size={18} /></a>
+        <button className="text-sm underline" type="button" onClick={() => setAnswers(undefined)}>Edit answers</button>
+      </div>
+      <details className="mt-5 text-sm">
+        <summary className="cursor-pointer">Email didn’t open or some answers are missing?</summary>
+        <p>Copy the text below into an email to {contact.email}.</p>
+        <textarea aria-label="Email text to copy" readOnly rows={8} onFocus={e => e.target.select()} value={draft.body} />
+      </details>
+    </div>}
+  </form>;
+}
+
 function Contact({ selected }: { selected?: string }) {
   const service = [...services, ...fees, consulting].find(({ id }) => id === selected);
   const subject = encodeURIComponent(service === consulting
     ? 'Quote request for ' + consulting.title
     : service ? service.title + ' enquiry' : 'UK visa enquiry');
   return <section id="contact" className="contact-section">
-    <div className="shell section split">
-      <div><p className="section-label">Contact</p><h2>Let’s make your next step a clearer one.</h2></div>
+    <div className="shell section grid gap-10 lg:grid-cols-[2fr_3fr] lg:gap-20">
       <div className="contact-copy">
-        <p>Whether you’re planning a visit, joining your partner or pursuing your education in the UK, tell us what you’re planning and where you’d like guidance.</p>
+        <p className="section-label">Contact</p>
+        <h2 className="mb-6">Tell us about your UK plans.</h2>
+        <p>Use the form to prepare your assessment enquiry, or contact us directly by WhatsApp or email.</p>
         <p className="selected-service" aria-live="polite">{service ? 'Enquiry topic: ' + service.title : ''}</p>
         <a className="button" href={whatsappUrl + '?text=' + subject}>Enquire on WhatsApp <ArrowRight size={18} /></a>
         {contact.email && <a className="phone-link" href={`mailto:${contact.email}?subject=${subject}`}>Email us</a>}
         {contact.phone ? <a className="phone-link" href={'tel:' + contact.phone.replace(/[\s()-]/g, '')}>{contact.phone}</a> : null}
       </div>
+      <AssessmentForm selected={selected} />
     </div>
   </section>;
 }
