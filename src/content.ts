@@ -61,6 +61,8 @@ export const fees = [
   },
 ];
 
+export const consulting = { id: 'complex', title: 'Complex Case Consulting' };
+
 export const steps = [
   ['Tell us about your situation', 'Share your plans and the circumstances that matter for your application.'],
   ['Understand your options', 'We discuss the visa route, requirements and considerations relevant to you.'],

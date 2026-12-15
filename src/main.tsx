@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { ArrowDown, ArrowRight, Check, Menu, Minus, Plus, X } from 'lucide-react';
-import { brand, contact, faqs, fees, nav, principles, services, steps } from './content';
+import { brand, consulting, contact, faqs, fees, nav, principles, services, steps } from './content';
 import './styles.css';
 
 const photoSource = 'https://commons.wikimedia.org/wiki/File:Palace_of_Westminster_from_the_dome_on_Methodist_Central_Hall.jpg';
@@ -112,6 +112,19 @@ function Pricing({ selectService }: { selectService: (id: string) => void }) {
         </a>
       </article>)}
     </div>
+    <article className="consulting">
+      <div>
+        <h3>{consulting.title}</h3>
+        <p>This service is for applicants with previous visa refusals, a complex immigration history, tight deadlines or exceptional circumstances.</p>
+      </div>
+      <div>
+        <p>Includes everything in <strong>Full Visa Application Processing</strong>.</p>
+        <p>We research your personal circumstances in depth to understand what has made your case more complex. We then identify practical ways to address each issue, including which supporting evidence could help.</p>
+      </div>
+      <a className="button" href="#contact" onClick={() => selectService(consulting.id)}>
+        Enquire for a quote <ArrowRight size={16} />
+      </a>
+    </article>
     <div className="fee-notes">
       <p>These prices do not include UK government visa application fees.</p>
       <p>Fees for more complex applications may be higher depending on your circumstances.</p>
@@ -168,8 +181,10 @@ function Faq() {
 const whatsappUrl = 'https://wa.me/' + contact.whatsapp.replace(/\D/g, '');
 
 function Contact({ selected }: { selected?: string }) {
-  const service = [...services, ...fees].find(({ id }) => id === selected);
-  const subject = encodeURIComponent(service ? service.title + ' enquiry' : 'UK visa enquiry');
+  const service = [...services, ...fees, consulting].find(({ id }) => id === selected);
+  const subject = encodeURIComponent(service === consulting
+    ? 'Quote request for ' + consulting.title
+    : service ? service.title + ' enquiry' : 'UK visa enquiry');
   return <section id="contact" className="contact-section">
     <div className="shell section split">
       <div><p className="section-label">Contact</p><h2>Let’s make your next step a clearer one.</h2></div>
