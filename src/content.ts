@@ -1,8 +1,8 @@
 export const brand = 'Visa Advise Me';
 
 export const contact = {
-  whatsapp: '+44 7916 349103',
-  email: import.meta.env.VITE_CONTACT_EMAIL?.trim(),
+  whatsapp: '+254 187 038 240',
+  email: import.meta.env.VITE_CONTACT_EMAIL?.trim() || 'info@visaadviseme.co.uk',
   phone: import.meta.env.VITE_CONTACT_PHONE?.trim(),
   privacy: import.meta.env.VITE_PRIVACY_URL?.trim(),
   terms: import.meta.env.VITE_TERMS_URL?.trim(),
