@@ -113,6 +113,7 @@ function Pricing({ selectService }: { selectService: (id: string) => void }) {
       </article>)}
     </div>
     <div className="fee-notes">
+      <p>These prices do not include UK government visa application fees.</p>
       <p>Fees for more complex applications may be higher depending on your circumstances.</p>
       <p><strong>Document uploading</strong> is available for an additional charge.</p>
     </div>
