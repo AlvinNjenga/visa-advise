@@ -1,6 +1,7 @@
 export const brand = 'Visa Advise Me';
 
 export const contact = {
+  whatsapp: '+44 7916 349103',
   email: import.meta.env.VITE_CONTACT_EMAIL?.trim(),
   phone: import.meta.env.VITE_CONTACT_PHONE?.trim(),
   privacy: import.meta.env.VITE_PRIVACY_URL?.trim(),
@@ -53,5 +54,5 @@ export const faqs = [
   ['Can you help if I have previously been refused a visa?', 'Mention the previous refusal when you get in touch. The circumstances and reasons for the decision help determine what support is appropriate.'],
   ['Do you guarantee visa approval?', 'Visa decisions are made by UK Visas and Immigration (UKVI). Our role is to help you understand the process and prepare your application.'],
   ['What documents will I need?', 'The documents depend on the visa route and your circumstances. We help you understand which evidence is relevant to your application.'],
-  ['How do I get started?', 'Choose Start Your Enquiry and tell us which visa route you are considering and what you would like help with.'],
+  ['How do I get started?', 'Choose Enquire on WhatsApp in the Contact section and tell us which visa route you are considering and what you would like help with.'],
 ];

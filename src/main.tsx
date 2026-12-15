@@ -144,6 +144,8 @@ function Faq() {
   </section>;
 }
 
+const whatsappUrl = 'https://wa.me/' + contact.whatsapp.replace(/\D/g, '');
+
 function Contact({ selected }: { selected?: string }) {
   const service = services.find(({ id }) => id === selected);
   const subject = encodeURIComponent(service ? service.title + ' enquiry' : 'UK visa enquiry');
@@ -153,9 +155,8 @@ function Contact({ selected }: { selected?: string }) {
       <div className="contact-copy">
         <p>Whether you’re planning a visit, joining your partner or pursuing your education in the UK, tell us what you’re planning and where you’d like guidance.</p>
         <p className="selected-service" aria-live="polite">{service ? 'Enquiry topic: ' + service.title : ''}</p>
-        {contact.email
-          ? <a className="button" href={`mailto:${contact.email}?subject=${subject}`}>Start Your Enquiry <ArrowRight size={18} /></a>
-          : <p className="contact-placeholder">Enquiry email will be available once contact details are confirmed.</p>}
+        <a className="button" href={whatsappUrl + '?text=' + subject}>Enquire on WhatsApp <ArrowRight size={18} /></a>
+        {contact.email && <a className="phone-link" href={`mailto:${contact.email}?subject=${subject}`}>Email us</a>}
         {contact.phone ? <a className="phone-link" href={'tel:' + contact.phone.replace(/[\s()-]/g, '')}>{contact.phone}</a> : null}
       </div>
     </div>
@@ -174,6 +175,7 @@ function Footer() {
       <div><h2>Visa services</h2>{services.map(({ id, title }) => <a href={'#' + id} key={id}>{title}</a>)}</div>
       <div><h2>Get in touch</h2>
         <p className="placeholder">Nairobi, Kenya</p>
+        <FooterLink label={'WhatsApp ' + contact.whatsapp} href={whatsappUrl} />
         <FooterLink label={contact.email || 'Email'} href={contact.email ? 'mailto:' + contact.email : undefined} />
         <FooterLink label={contact.phone || 'Phone'} href={contact.phone ? 'tel:' + contact.phone.replace(/[\s()-]/g, '') : undefined} />
         <FooterLink label="LinkedIn" href={contact.linkedin} />
