@@ -9,7 +9,7 @@ export const contact = {
 };
 
 export const nav = [
-  ['Home', 'home'], ['Our Services', 'services'], ['How It Works', 'process'],
+  ['Home', 'home'], ['Our Services', 'services'], ['Pricing', 'pricing'], ['How It Works', 'process'],
   ['About Us', 'about'], ['Contact', 'contact'],
 ];
 
@@ -37,6 +37,27 @@ export const services = [
     photo: { src: import.meta.env.BASE_URL + 'visa-student.jpg', alt: 'A graduate celebrating in her cap and gown' },
     description: 'For students planning to study at an eligible UK educational institution.',
     topics: ['Student visa eligibility', 'Financial and supporting documents', 'Confirmation of Acceptance for Studies (CAS)', 'Preparing for the application process'],
+  },
+];
+
+export const fees = [
+  {
+    id: 'assessment', title: 'Initial Assessment', price: 'KSh 5,000',
+    includes: [
+      'Assess your eligibility for a UK visa.',
+      'Check whether you meet the requirements for your chosen visa category.',
+      'Advise you on your next steps.',
+    ],
+  },
+  {
+    id: 'processing', title: 'Full Visa Application Processing', price: 'KSh 50,000',
+    includes: [
+      'Review the visa requirements in detail.',
+      'Prepare and complete your application.',
+      'Create a personalised document checklist.',
+      'Review your supporting documents.',
+      'Prepare your cover letters.',
+    ],
   },
 ];
 

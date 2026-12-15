@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { ArrowDown, ArrowRight, Menu, Minus, Plus, X } from 'lucide-react';
-import { brand, contact, faqs, nav, principles, services, steps } from './content';
+import { ArrowDown, ArrowRight, Check, Menu, Minus, Plus, X } from 'lucide-react';
+import { brand, contact, faqs, fees, nav, principles, services, steps } from './content';
 import './styles.css';
 
 const photoSource = 'https://commons.wikimedia.org/wiki/File:Palace_of_Westminster_from_the_dome_on_Methodist_Central_Hall.jpg';
@@ -99,6 +99,23 @@ function Services({ selectService }: { selectService: (id: string) => void }) {
   </section>;
 }
 
+function Pricing({ selectService }: { selectService: (id: string) => void }) {
+  return <section id="pricing" className="shell section pricing" aria-labelledby="pricing-title">
+    <h2 id="pricing-title">Our service fees</h2>
+    <div className="fee-options">
+      {fees.map(({ id, title, price, includes }) => <article key={id}>
+        <h3>{title}</h3>
+        <p className="fee-amount">{price}</p>
+        <ul>{includes.map(item => <li key={item}><Check size={17} aria-hidden="true" />{item}</li>)}</ul>
+        <a className="inline-link" href="#contact" onClick={() => selectService(id)}>
+          {id === 'assessment' ? 'Ask about an assessment' : 'Ask about full processing'} <ArrowRight size={16} />
+        </a>
+      </article>)}
+    </div>
+    <p className="upload-fee"><strong>Document uploading</strong> is available for an additional charge.</p>
+  </section>;
+}
+
 function Process() {
   return <section id="process" className="shell section">
     <p className="section-label">How it works</p>
@@ -147,7 +164,7 @@ function Faq() {
 const whatsappUrl = 'https://wa.me/' + contact.whatsapp.replace(/\D/g, '');
 
 function Contact({ selected }: { selected?: string }) {
-  const service = services.find(({ id }) => id === selected);
+  const service = [...services, ...fees].find(({ id }) => id === selected);
   const subject = encodeURIComponent(service ? service.title + ' enquiry' : 'UK visa enquiry');
   return <section id="contact" className="contact-section">
     <div className="shell section split">
@@ -201,6 +218,7 @@ function App() {
       <Hero resetEnquiry={resetEnquiry} />
       <Approach />
       <Services selectService={setService} />
+      <Pricing selectService={setService} />
       <Process />
       <About />
       <Faq />
