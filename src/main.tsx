@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { ArrowDown, ArrowRight, Check, Menu, Minus, Plus, X } from 'lucide-react';
-import { brand, consulting, contact, faqs, fees, nav, principles, services, steps } from './content';
+import { brand, contact, faqs, fees, nav, principles, services, steps } from './content';
 import './styles.css';
 import { assessmentEmail } from './assessmentEmail';
 
@@ -104,28 +104,15 @@ function Pricing({ selectService }: { selectService: (id: string) => void }) {
   return <section id="pricing" className="shell section pricing" aria-labelledby="pricing-title">
     <h2 id="pricing-title">Our service fees</h2>
     <div className="fee-options">
-      {fees.map(({ id, title, price, includes }) => <article key={id}>
+      {fees.map(({ id, title, price, includes, action }) => <article key={id}>
         <h3>{title}</h3>
         <p className="fee-amount">{price}</p>
         <ul>{includes.map(item => <li key={item}><Check size={17} aria-hidden="true" />{item}</li>)}</ul>
         <a className="inline-link" href="#contact" onClick={() => selectService(id)}>
-          {id === 'assessment' ? 'Ask about an assessment' : 'Ask about full processing'} <ArrowRight size={16} />
+          {action} <ArrowRight size={16} />
         </a>
       </article>)}
     </div>
-    <article className="consulting">
-      <div>
-        <h3>{consulting.title}</h3>
-        <p>This service is for applicants with previous visa refusals, a complex immigration history, tight deadlines or exceptional circumstances.</p>
-      </div>
-      <div>
-        <p>Includes everything in <strong>Full Visa Application Processing</strong>.</p>
-        <p>We research your personal circumstances in depth to understand what has made your case more complex. We then identify practical ways to address each issue, including which supporting evidence could help.</p>
-      </div>
-      <a className="button" href="#contact" onClick={() => selectService(consulting.id)}>
-        Enquire for a quote <ArrowRight size={16} />
-      </a>
-    </article>
     <div className="fee-notes">
       <p>These prices do not include UK government visa application fees.</p>
       <p>Fees for more complex applications may be higher depending on your circumstances.</p>
@@ -184,7 +171,7 @@ const whatsappUrl = 'https://wa.me/' + contact.whatsapp.replace(/\D/g, '');
 function AssessmentForm({ selected }: { selected?: string }) {
   const route = services.find(s => s.id === selected)?.title;
   const [answers, setAnswers] = useState<FormData>();
-  const topic = [...fees, consulting].find(item => item.id === selected)?.title;
+  const topic = fees.find(item => item.id === selected)?.title;
   const draft = answers && assessmentEmail(answers, contact.email, topic);
   useEffect(() => setAnswers(undefined), [selected]);
   const flags = ['I’ve had a visa refusal', 'I have a tight deadline', 'I have a complex immigration history or other exceptional circumstances'];
@@ -243,15 +230,15 @@ function AssessmentForm({ selected }: { selected?: string }) {
 }
 
 function Contact({ selected }: { selected?: string }) {
-  const service = [...services, ...fees, consulting].find(({ id }) => id === selected);
-  const subject = encodeURIComponent(service === consulting
-    ? 'Quote request for ' + consulting.title
+  const service = [...services, ...fees].find(({ id }) => id === selected);
+  const subject = encodeURIComponent(service?.id === 'complex'
+    ? 'Quote request for ' + service.title
     : service ? service.title + ' enquiry' : 'UK visa enquiry');
   return <section id="contact" className="contact-section">
     <div className="shell section grid gap-10 lg:grid-cols-[2fr_3fr] lg:gap-20">
       <div className="contact-copy">
         <p className="section-label">Contact</p>
-        <h2 className="mb-6">Tell us about your UK plans.</h2>
+        <h2 className="pb-6">Tell us about your UK plans.</h2>
         <p>Use the form to prepare your assessment enquiry, or contact us directly by WhatsApp or email.</p>
         <p className="selected-service" aria-live="polite">{service ? 'Enquiry topic: ' + service.title : ''}</p>
         <a className="button" href={whatsappUrl + '?text=' + subject}>Enquire on WhatsApp <ArrowRight size={18} /></a>

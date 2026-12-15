@@ -80,22 +80,15 @@ a, button, summary { -webkit-tap-highlight-color: transparent; }
 .service li::before { content: ""; @apply absolute left-0 top-[.65em] h-1 w-1 rounded-full bg-red; }
 .service .inline-link { @apply mt-auto self-start; }
 .pricing { @apply border-b border-line; }
-.fee-options { @apply mt-10 grid gap-10 lg:grid-cols-2 lg:gap-20; }
-.fee-options article { @apply flex flex-col border-t border-line pt-6; }
+.fee-options { @apply my-10 grid gap-10 lg:grid-cols-3 lg:gap-y-0 xl:gap-x-16; }
+.fee-options article { @apply flex flex-col border-t border-line pt-6 lg:row-span-4 lg:grid lg:grid-rows-subgrid; }
 .fee-options h3 { @apply text-xl font-semibold; }
 .fee-amount { @apply mt-2 font-display text-5xl tracking-tight text-red; }
 .fee-options ul { @apply my-6 grid max-w-lg gap-3 leading-relaxed text-muted; }
 .fee-options li { @apply flex items-start gap-3; }
 .fee-options li svg { @apply mt-1 shrink-0 text-ink; }
-.fee-options .inline-link { @apply mt-auto self-start; }
-.consulting { @apply mt-10 grid gap-4 bg-ink p-6 text-white lg:grid-cols-2 lg:gap-x-20 lg:p-10; }
-.consulting > div:nth-child(2) { @apply lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-center; }
-.consulting h3 { @apply font-display text-4xl tracking-tight; }
-.consulting p { @apply max-w-xl leading-relaxed text-[#e1e8f1]; }
-.consulting strong { @apply text-white; }
-.consulting p + p, .consulting h3 + p { @apply mt-4; }
-.consulting .button { @apply mt-2 justify-self-start; }
-.fee-notes { @apply space-y-2 bg-paper px-6 py-5 leading-relaxed lg:px-10; }
+.fee-options .inline-link { @apply mt-auto self-start justify-self-start; }
+.fee-notes { @apply space-y-2 bg-ink px-6 py-5 leading-relaxed text-white lg:px-10; }
 .timeline { @apply mt-10 grid grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-4; }
 .timeline li { @apply border-t border-line pt-5; }
 .step-number { @apply mb-4 block font-display text-4xl text-red; }

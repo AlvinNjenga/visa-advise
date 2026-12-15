@@ -42,6 +42,7 @@ export const services = [
 
 export const fees = [
   {
+    action: 'Ask about an assessment',
     id: 'assessment', title: 'Initial Assessment', price: 'KSh 5,000',
     includes: [
       'Assess your eligibility for a UK visa.',
@@ -50,6 +51,7 @@ export const fees = [
     ],
   },
   {
+    action: 'Ask about full processing',
     id: 'processing', title: 'Full Visa Application Processing', price: 'KSh 50,000',
     includes: [
       'Review the visa requirements in detail.',
@@ -59,9 +61,17 @@ export const fees = [
       'Prepare your cover letters.',
     ],
   },
+  {
+    action: 'Enquire for a quote',
+    id: 'complex', title: 'Complex Case Consulting', price: 'KSh 70,000+',
+    includes: [
+      'Everything in Full Visa Application Processing.',
+      'An in-depth review of previous visa refusals, complex immigration history, tight deadlines or exceptional circumstances.',
+      'Research into what makes your case complex.',
+      'Practical advice on how to address each issue and which evidence could help.',
+    ],
+  },
 ];
-
-export const consulting = { id: 'complex', title: 'Complex Case Consulting' };
 
 export const steps = [
   ['Tell us about your situation', 'Share your plans and the circumstances that matter for your application.'],
