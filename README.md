@@ -17,7 +17,7 @@ Open the URL printed by Vite. The build runs TypeScript checks and writes the st
 
 ## Configure enquiries and footer links
 
-Copy `.env.example` to `.env.local`, set the approved email address and any applicable phone, policy, terms and LinkedIn URLs, then restart Vite or rebuild. These settings are public browser configuration. The primary navigation and service buttons lead to the contact section. Once an email is configured, the enquiry button opens an email draft in the visitor’s mail client, with the service name in the subject when selected.
+Copy `.env.example` to `.env.local` to override the email address or set a phone number, privacy policy URL or terms URL, then restart Vite or rebuild. These settings are public browser configuration. The primary navigation and service buttons lead to the contact section. Selecting a service includes its name in the WhatsApp enquiry or email subject.
 
 ## Before publishing
 

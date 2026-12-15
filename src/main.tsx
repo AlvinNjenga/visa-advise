@@ -174,11 +174,10 @@ function Footer() {
       <div><h2>Explore</h2>{nav.slice(1).map(([label, id]) => <a href={'#' + id} key={id}>{label}</a>)}</div>
       <div><h2>Visa services</h2>{services.map(({ id, title }) => <a href={'#' + id} key={id}>{title}</a>)}</div>
       <div><h2>Get in touch</h2>
-        <p className="placeholder">Nairobi, Kenya</p>
+        <p className="placeholder">Nairobi, Kenya<br />London, United Kingdom</p>
         <FooterLink label={'WhatsApp ' + contact.whatsapp} href={whatsappUrl} />
         <FooterLink label={contact.email || 'Email'} href={contact.email ? 'mailto:' + contact.email : undefined} />
         <FooterLink label={contact.phone || 'Phone'} href={contact.phone ? 'tel:' + contact.phone.replace(/[\s()-]/g, '') : undefined} />
-        <FooterLink label="LinkedIn" href={contact.linkedin} />
       </div>
     </div>
     <div className="footer-base">

@@ -6,7 +6,6 @@ export const contact = {
   phone: import.meta.env.VITE_CONTACT_PHONE?.trim(),
   privacy: import.meta.env.VITE_PRIVACY_URL?.trim(),
   terms: import.meta.env.VITE_TERMS_URL?.trim(),
-  linkedin: import.meta.env.VITE_LINKEDIN_URL?.trim(),
 };
 
 export const nav = [
