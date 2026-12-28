@@ -30,7 +30,7 @@ Copy `.env.example` to `.env.local` to override the email address or set a phone
 - Confirm the trading name and approve matching artwork. The supplied logo says “Visa Advice Me”, while the brief says “Visa Advise Me”.
 - Verify the organisation’s authorisation and permitted service scope, including how it handles prior refusals, and approve any required disclosure. [IAA adviser registration guidance](https://www.gov.uk/government/publications/iaa-adviser-registration-explained/iaa-adviser-registration-explained)
 - Set verified contact details, approve the privacy policy and terms, and either configure the social link or remove its placeholder.
-- Review the copy and approve search indexing. For an approved release, build with `npm run build -- --base=./ --indexable` and update the deployment workflow to use that option. The normal build retains `noindex`.
+- Search indexing was approved for the production deployment. Local preview builds retain `noindex`.
 
 See [design decisions](DESIGN.md) and the [work log](WORKLOG.md).
 
@@ -42,4 +42,4 @@ The canonical website is `https://visaadviseme.co.uk/`. If the canonical deploym
 
 ## GitHub Pages
 
-The GitHub Actions workflow builds and deploys the site when main is updated or when the workflow is run manually. Select GitHub Actions as the repository Pages source. The workflow uses `npm run build -- --base=./` to generate relative asset paths, compatible with the repository subpath and custom domain. The default local build uses the root path. Only `dist/` is deployed.
+The GitHub Actions workflow builds and deploys the site when main is updated or when the workflow is run manually. Select GitHub Actions as the repository Pages source. The workflow uses `npm run build -- --base=./ --indexable` to generate relative asset paths, allow search indexing and advertise the sitemap. The default local build uses the root path and retains preview indexing controls. Only `dist/` is deployed.
