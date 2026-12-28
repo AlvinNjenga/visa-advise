@@ -1,0 +1,14 @@
+/node_modules/
+/dist/
+/.sanity/
+/logs/
+/coverage/
+*.log
+*.tsbuildinfo
+*.pem
+.env
+.env.*
+!.env.example
+*.local
+*.tar.gz
+/schema.json

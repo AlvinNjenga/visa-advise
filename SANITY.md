@@ -1,0 +1,250 @@
+# VisaAdviseMe Sanity CMS
+
+## Project and architecture
+
+- Organisation and project: VisaAdviseMe
+- Project ID: `y26b5kuh`
+- Dataset: `production` (public)
+- Studio: standalone TypeScript application in `studio/`, with separate npm dependencies and lockfile.
+- Editorial tools: standard Structure and Vision (GROQ testing).
+- Local Studio: http://localhost:3334
+- Hosted Studio URL: https://visaadviseme.sanity.studio/
+- Hosted Studio app ID: `a8bobrloe6ec3kf6okj2s4jf`
+
+The website's Vite build and GitHub Pages workflow remain at the repository root. Its TypeScript configuration includes only `src/`. The editorial schemas are registered in `studio/schemaTypes/index.ts`.
+
+## Local development and builds
+
+Use Node.js 22.21 or newer and npm. Run from the repository root:
+
+```sh
+cd studio
+npm ci
+npm run dev
+npm run typecheck
+npm run build
+npm exec -- sanity schemas validate --workspace default
+```
+
+The Studio runs at http://localhost:3334. Sign in using your existing authorised Sanity account. The project ID and dataset are public configuration values defined in `sanity.config.ts` and `sanity.cli.ts`.
+
+To build the website separately, run from the repository root:
+
+```sh
+npm ci
+npm run build -- --base=./
+```
+
+## Authentication and CORS
+
+- `http://localhost:3334` permits credentials for the local Studio.
+- The project also has the existing `http://localhost:3333` credentialed origin. The VisaAdviseMe Studio uses port 3334. Both origins are explicit localhost URLs.
+- `https://visaadviseme.sanity.studio` is authorised for authenticated requests by Sanity-managed hosting. Its credentialed CORS preflight was verified. The hosted origin is handled by Sanity automatically.
+- Studio uses Sanity account authentication with the existing Google identity. No API token or environment variables are required for the Studio browser configuration. The project token list is empty.
+- Keep any credentials in local, ignored environment files, never in Studio client code or version control.
+- Frontend requests use the public dataset and anonymous access. The following specific website origins are configured with credentials disabled:
+  - `http://localhost:5173` (Vite development)
+  - `http://localhost:4173` (Vite production preview)
+  - `https://visaadviseme.co.uk` (current canonical website)
+  - `https://alvinnjenga.github.io` (GitHub Pages origin)
+- The GitHub Pages site and `https://www.visaadviseme.co.uk` currently redirect to the canonical apex domain. CORS origins contain no path. If the website moves to a different origin in the future, register that exact URL with credentials disabled.
+
+### Permanent Free plan
+
+The project is on the complimentary Growth trial until 26 January 2027 (UTC). Sanity's official trial guidance confirms automatic downgrade to Free unless the account explicitly upgrades. No payment setup is required.
+
+The project membership list contains one person, Mumbi Co, with the Administrator role. The Free plan supports Administrator (read, write and project settings) and Viewer (read-only) roles. Keep the existing Administrator so the sole owner can manage and publish content. Viewers are appropriate for read-only collaborators if subsequently authorised. Editor, Developer and Contributor roles are Growth or Enterprise features, and custom roles are Enterprise features. None are required by this setup. No invitations or role grants were made.
+
+The public dataset, standard Structure tool, Vision queries, manual publishing, Studio account authentication and Sanity-hosted Studio are compatible with Free. Private datasets, scheduled publishing, Studio comments, tasks and other trial-only functionality are outside the current configuration.
+
+Free and Growth Trial have hard usage caps, including 20 non-viewer users, two datasets, 10,000 stored documents, 250,000 API requests per month and 1,000,000 API CDN requests per month. Currently there is one project member and one public dataset. The frontend client uses CDN delivery for public content.
+
+## Frontend connectivity
+
+The existing Vite/React website has `@sanity/client`, `@sanity/image-url` and `@portabletext/react` installed in its root npm package.
+
+The public frontend configuration can be set in `.env.local` (copy `.env.example` when needed) or through Vite's build environment:
+
+```dotenv
+VITE_SANITY_PROJECT_ID=y26b5kuh
+VITE_SANITY_DATASET=production
+```
+
+These two values are public. They also have project-specific defaults in the client so local and GitHub Pages builds work without additional environment configuration. Never place any token, customer information or other secret in a `VITE_` variable.
+
+- `src/sanity/client.ts` provides the central client with pinned API version `2026-12-28`, CDN delivery, the explicit `published` perspective and credentials disabled.
+- `src/sanity/queries.ts` contains the connectivity, category and bounded article queries. `src/sanity/generated.ts` contains the schema and query result types generated by Sanity TypeGen.
+- `src/sanity/images.ts` provides the URL builder and converts image fields into frontend-ready responsive URLs, dimensions and alternative text.
+- `src/sanity/editorial.ts` loads and maps published content into provider-independent application types in `src/editorial/types.ts`. These types include article summaries and details, authors, categories, images, FAQ entries, sources, Portable Text blocks and SEO fields.
+- The future page components will render the normalized Portable Text values using `@portabletext/react`, with an explicit component for the normalized image block. Stable article paths are built by `articlePath`.
+
+From the website root, run the on-demand connectivity check:
+
+```sh
+npm run check:sanity
+```
+
+It loads the actual Vite client and performs a read-only published-perspective CDN query that succeeds even if the dataset is empty. It does not run automatically on page views or add any articles, pages or sample content.
+
+### Search indexing assessment
+
+The original site was a client-rendered React SPA with section-anchor navigation. The static site generation infrastructure now produces the homepage HTML at build time and hydrates it in the browser. The homepage and editorial pages retain `noindex` in the normal preview build until search indexing is approved.
+
+Published articles and resources use the same static site generation pipeline to create separate HTML files for each stable slug, with article-specific metadata, canonical URLs and sitemap entries. Once search indexing is approved, the `--indexable` build option enables indexing and advertises the sitemap in robots.txt. The existing React/Vite framework and GitHub Pages deployment remain compatible with a future Cloudflare migration.
+
+Reference: [Google's JavaScript SEO guidance](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics).
+
+## Deployment and backups
+
+The Studio is deployed to https://visaadviseme.sanity.studio/ using Sanity's free managed hosting. The URL opens the Studio through Sanity Dashboard when appropriate. The initial deployment used the approved hostname:
+
+```sh
+cd studio
+npm run deploy -- --url visaadviseme --yes
+```
+
+Subsequent deployments use the application ID in `studio/sanity.cli.ts` to update the same hosted Studio:
+
+```sh
+cd studio
+npm run deploy -- --yes
+```
+
+Deploy using an authorised local Sanity CLI account. If necessary, run `npx sanity login` from `studio/` first. The Studio deploy builds its own static bundle and updates its schema manifest. The GitHub Pages website has its own build and deployment workflow and can migrate to Cloudflare independently.
+
+For a manual dataset export, authenticate the CLI with your Sanity account if needed (`npx sanity login`), then run from `studio/`:
+
+```sh
+npx sanity dataset export production ./production.tar.gz
+```
+
+Save the archive in an appropriate backup location outside the repository.
+
+## Content restrictions
+
+The public dataset is exclusively for public editorial website material. Never store customer records, immigration cases, passport details, visa applications, confidential documents, or other sensitive personal information in it.
+
+## Editorial content model
+
+The Studio uses three reusable document types in the existing `production` dataset:
+
+| Document type | Fields |
+| --- | --- |
+| `article` | `title`, `slug`, `contentType`, `excerpt`, `featuredImage`, `body`, `faqs`, `sources`, `author`, `categories`, `publishedAt`, `lastReviewed`, `featured`, `seo` |
+| `author` | `name`, `slug`, `photo`, `professionalTitle`, `bio` |
+| `category` | `name`, `slug`, `description` |
+
+Articles and educational resources share the `article` type. The required `contentType` field uses `blog` or `resource` to select the intended URL section. Author and category references are reusable documents. Keep the slug and content classification stable after publication, since changing either can change the public URL. The editor can generate slugs from titles or names, with uniqueness checks and validation of lowercase, hyphen-separated URL segments.
+
+The content form is grouped into Content, Publishing and SEO tabs. An article requires its title, slug, classification, excerpt, body, author, at least one category and publication date. Sources and last-reviewed dates are recommended through editorial validation warnings. Images are optional, with alt text required when used. The featured toggle defaults to false.
+
+Reusable schema types:
+
+- `editorialImage`: image asset with crop, hotspot and alternative text.
+- `portableText`: paragraphs, headings H2–H4, blockquotes, bold, emphasis, bulleted and numbered lists, HTTP/HTTPS links, and editorial image blocks.
+- `faq`: question and answer, both required when an FAQ entry is added.
+- `articleSource`: title and HTTP/HTTPS URL, both required when a source is added.
+- `seo`: optional meta title, meta description and social sharing image. Future pages should fall back to the article title, excerpt and featured image respectively when SEO overrides are absent.
+
+Create authors and categories before publishing articles that reference them. Suggested initial categories are Visitor visas, Spouse and partner visas, Student visas, Application preparation, Visa refusals and Immigration updates. Categories are editorial content documents and can be managed in Studio.
+
+The publication date is editorial metadata. Publish content manually through Studio, and update the last-reviewed date after checking the guidance and authoritative public sources. All schema types, references, image handling, Portable Text and manual publishing use features available on the permanent Free plan.
+
+The future website can use `/blog/<slug>/` for `blog` and `/resources/<slug>/` for `resource`. Blog pages, resource pages, provider mappings and SEO rendering will be implemented in a later stage.
+
+## Outstanding configuration
+
+- Future content work: blog and resource listing/detail pages, navigation and SEO rendering.
+
+## Frontend Chunk 1 — Static site generation infrastructure
+
+- The website's existing `npm run build` command now type-checks, builds the Vite browser and server render bundles, and writes pre-rendered HTML to `dist/`.
+- `src/entry-server.tsx` registers the build-time routes and renders the same shared React view used by the browser. The existing homepage is the only registered route for this chunk.
+- `src/main.tsx` hydrates the generated HTML with serialized page data, including the deployment base and build year. The regular Vite development path continues to render the homepage normally.
+- `tools/static-site.mjs` maps safe, unique route paths to `index.html` files, adjusts relative shell assets for nested routes and safely serializes page state. The server render bundle is generated under `node_modules/.vite-ssg/` and never included in deployment output.
+- The default build and the GitHub Pages build (`npm run build -- --base=./`) both passed. The generated HTML contains the existing homepage content and enquiry form before JavaScript executes.
+- `npm run check:ssg` passed all three tests, covering nested paths and relative assets, absolute bases, safe page data and invalid/duplicate paths.
+- The production preview retained working interactive enquiry selection and local answer review after hydration, with no browser console errors or warnings. No enquiry was submitted.
+- The standard Vite development server started on port 5173, and both its homepage and client entry returned HTTP 200.
+- The existing preview `noindex` directive, website appearance and GitHub Pages deployment workflow are preserved. Static generation uses existing React/Vite dependencies and requires no hosting service, API token or new Sanity resource.
+
+## Frontend Chunk 2 — Sanity queries and application types
+
+- Sanity TypeGen produced `src/sanity/generated.ts` for the three queries and the existing Studio schema. Regenerate it after schema or query changes with `npm --prefix studio run typegen`. The intermediate `studio/schema.json` is ignored; the generated TypeScript is part of the website source. The official `groq` package is installed for typed query definitions.
+- `loadEditorialCollection()` uses a published-perspective client with anonymous, uncached reads at build time, as Sanity recommends for static generation. The existing public CDN client remains available for browser requests. Article references, images, body, FAQ entries, sources and SEO metadata are projected in article batches of up to 100. Categories are fetched in a separate read-only query. The data layer sorts articles newest-first and checks for duplicate or invalid routes. Failed queries and incomplete required article fields fail the load instead of silently replacing published content with an empty site.
+- The normalized `Article` and `ArticleSummary` types keep provider-specific references out of page data. SEO overrides fall back to the title, excerpt and featured image. Images use Sanity's CDN and responsive widths capped by the cropped image size; image crops and alt text are retained. The mapper accepts approved HTTP/HTTPS links and filters invalid links and incomplete optional items.
+- The on-demand `npm run check:editorial` passed with fictional local data, including 101 records to exercise batch pagination, responsive image URLs, Portable Text and safe link handling, SEO fallbacks, stable paths and required-field errors. Its read-only live queries returned zero articles/resources and zero categories in the existing public production dataset. No test content was written.
+- The TypeScript check, static-generation tests and GitHub Pages production build passed. The generated homepage and browser asset files are unchanged from Chunk 1.
+- The data layer and types are consumed by the static route registry in Chunks 3 and 4. There are no additional Sanity projects, datasets, tokens or paid services.
+
+## Frontend Chunk 3 — Blog and resource listings
+
+- The build loads the published collection and generates `/blog/`, `/resources/`, category listings and pagination routes whenever matching content exists. Empty pages show a service link. Featured items, card layouts and topic counts use the same collection.
+- Relative GitHub Pages build, static generation tests and local listing fixture checks passed. Desktop and mobile browser checks verified empty and populated layouts, topic filtering, pagination and homepage links.
+
+## Frontend Chunk 4 — Article and resource details
+
+- Each published article generates its own `/blog/<slug>/` or `/resources/<slug>/` page from the same build-time collection. The shared detail template includes the author, publication and review dates, category links, optional featured image, Portable Text body with responsive images, optional FAQs and sources, related reading and service CTA.
+- FAQs use native HTML disclosure controls. Related reading uses up to three other published items sharing a category. Page titles use the SEO title fallback already provided by the data layer. Global navigation, canonical URLs, remaining metadata and sitemap work are scheduled for Chunk 5.
+- `npm run check:listings` exercises 14 fictional detail routes as well as listing routes. The optional `--preview` flag writes a test-only browser preview under `node_modules/.listing-preview/`.
+- The GitHub Pages production build, static generation tests, editorial mapping tests and expanded listing/detail fixture tests passed. Browser checks at desktop and 390px mobile widths verified article and resource detail layout, images, rich text, FAQ expansion/collapse, related links, listing navigation and the service CTA. The existing homepage rendered successfully and no browser console errors were observed.
+- The existing public published-perspective dataset and build-time content fetch are reused. No extra Sanity requests per page, paid capabilities, credentials or datasets are required. The production dataset currently has zero published articles, so the production build generates the homepage and two empty listings until content is published.
+
+## Frontend Chunk 5 — Navigation and SEO
+
+- Shared header and footer links lead directly to Blog and Resources from the homepage, listings and article details. The active editorial section is identified in the header. The mobile menu supports the additional links and the existing homepage section links and service CTA remain available.
+- The static HTML generator writes one canonical URL, unique title and description, Open Graph and Twitter card metadata, and JSON-LD for the organization, website, collection pages, article/blog posting, breadcrumbs and visible FAQs as applicable. Resource and article SEO overrides and content fallbacks are used. Structured data eligibility depends on search engine policies.
+- The canonical base is `https://visaadviseme.co.uk/`, configurable through the build environment `SITE_URL`. The generated sitemap includes each actual static page and robots.txt permits crawling. The normal preview build keeps `noindex`, with no sitemap advertisement in robots.txt. An approved release uses `npm run build -- --base=./ --indexable` to enable indexing and list the sitemap in robots.txt. The current deployment workflow retains preview mode pending approval.
+- The GitHub Pages production build, four static generation tests and 14 fictional detail page fixtures passed, including metadata escaping, unique tags, SEO overrides, canonical URL and sitemap coverage, and both preview and release metadata settings. Browser checks at desktop and 390px mobile widths confirmed navigation, active links, footer links, article/resource SEO metadata and the served sitemap and robots.txt. No console errors were observed.
+- The existing Sanity published collection supplies all pages and metadata. No paid features, extra requests, CMS writes, credentials, deployments or new Sanity resources are required. The live dataset still has no published articles, so the current sitemap contains the homepage and both listing pages.
+
+## Stage 5 verification
+
+- Installed Sanity Studio and Vision 7.1.0 with npm and generated a separate lockfile.
+- Studio TypeScript check (`npm run typecheck`) and production build (`npm run build`) passed.
+- The website's GitHub Pages build (`npm run build -- --base=./`) passed before and after Studio installation, with identical generated asset filenames and sizes.
+- The development server started at `http://localhost:3334/` and returned HTTP 200. Its served configuration contained the expected project ID, dataset, Structure and Vision plugins.
+- A read-only published-content GROQ request to the production dataset succeeded.
+- Browser sign-in and editorial access are to be reviewed during Stage 6.
+
+## Stage 6 verification
+
+- Sanity MCP identity, project membership, subscription and public dataset verified.
+- CLI confirmed the sole Administrator and absence of project API tokens.
+- Google sign-in completed with the existing account. The authenticated Studio at `http://localhost:3334/structure` displayed Mumbi Co and linked to the correct project.
+- The authenticated Vision tool successfully executed a read-only GROQ query against the production dataset using the published perspective. Structure and Vision were both accessible.
+- Stage 6 is complete. The existing configuration uses permanent Free-plan roles and features.
+
+## Stage 7 verification
+
+- Installed `@sanity/client` 8.18.0, `@sanity/image-url` 2.2.0 and `@portabletext/react` 8.0.3 with a regenerated root npm lockfile.
+- `npm run check:sanity` passed for the existing project and production dataset with API version `2026-12-28`, published perspective and CDN enabled.
+- Unauthenticated CDN requests returned HTTP 200 and the expected CORS response header for all four configured frontend origins.
+- `npm run build -- --base=./` passed with the same generated asset filenames and sizes as before frontend integration. The existing website continues to operate independently of CMS availability at this stage.
+- Stage 7 is complete.
+
+## Stage 8 verification
+
+- Sanity hosting confirmed as free on all plans. The project remains eligible for automatic Free-plan downgrade at the end of the complimentary trial.
+- The hostname `visaadviseme` was available and the Sanity CLI built, uploaded and registered the Studio successfully, with no deployment warnings. The local clean schema manifest was deployed and no site-specific schemas were added.
+- Sanity's project registry confirms the hosted application belongs to project `y26b5kuh`. The application ID is pinned in `studio/sanity.cli.ts` for future deployments.
+- Hosted root and Structure routes returned HTTP 200; the hosted origin's API preflight returned HTTP 204 with credentials allowed.
+- Signed in successfully with the existing Google account; the hosted dashboard displayed Mumbi Co and the VisaAdviseMe Structure tool. A read-only query in hosted Vision returned a successful result using the published perspective.
+- The website's GitHub Pages build passed, with identical generated asset filenames and sizes to previous builds. Its deployment workflow remains independent.
+- Stage 8 is complete.
+
+## Editorial schema verification
+
+- The local Studio TypeScript check and `sanity schemas validate --workspace default` passed with zero schema errors or warnings.
+- Redeployed the existing Studio application with `npm run deploy -- --yes --schema-required --json`. Sanity reported successful schema and Studio deployment with no deployment warnings.
+- The deployed workspace schema was retrieved and checked for all three document types and the five reusable schema types.
+- Authenticated access to all three document creation forms was verified on the hosted Studio. The article form displayed its classification choices, Portable Text editor, image fields, FAQ and source arrays, author/category references, publication and review dates, featured switch, and SEO fields.
+- A read-only query confirmed zero editorial documents before and after checking the unsaved forms. No test or sample content was stored or published.
+- The website's Tailwind source scan now excludes the standalone Studio directory. The website production build passed with exactly the same asset filenames and sizes as before the schema work; page and deployment configuration are unchanged.
+- The project remains on the complimentary Growth trial, with automatic downgrade to Free scheduled for 26 January 2027 (UTC). The schemas use standard Free-plan content modeling, public dataset access and manual publishing.
+
+References: [Studio installation](https://www.sanity.io/docs/studio/installation), [CLI configuration](https://www.sanity.io/docs/cli-reference/cli-config), [CORS](https://www.sanity.io/docs/content-lake/cors), [Roles](https://www.sanity.io/docs/user-guides/roles), [Growth trial](https://www.sanity.io/docs/platform-management/growth-plan-trial), [Plans and quotas](https://www.sanity.io/docs/platform-management/plans-and-payments), [Authentication](https://www.sanity.io/docs/content-lake/http-auth), [JavaScript client](https://www.sanity.io/docs/apis-and-sdks/js-client-getting-started), [Image URL builder](https://www.sanity.io/docs/apis-and-sdks/presenting-images), [Studio hosting and deployment](https://www.sanity.io/docs/studio/deployment), [Free Studio hosting](https://www.sanity.io/answers/beginner-questions-about-data-storage-and-deployment-in-sanity).
+
+## Initial editorial release
+
+The approved blog post “How We Can Help with Your UK Visa Application” and resource “UK Visa Application Document Checklists for Kenyan Applicants” were published on 28 December 2026. Both are attributed to Visa Advise Me and assigned to the three visa categories. The resource uses the existing project checklists and official GOV.UK references. A published-perspective query returned exactly two articles; the GitHub Pages build generated 11 HTML pages including topic listings, with no fictional content in dist. Preview search indexing remains disabled pending separate indexing approval.

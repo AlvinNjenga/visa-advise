@@ -1,0 +1,78 @@
+import { useState } from 'react';
+import { ArrowRight, Menu, X } from 'lucide-react';
+import { brand, contact, nav, services, whatsappUrl } from './content';
+import type { ContentType } from './editorial/types';
+
+const editorialNav = [{ label: 'Blog', path: '/blog/', section: 'blog' }, { label: 'Resources', path: '/resources/', section: 'resource' }] as const;
+
+export function siteHref(basePath: string, path: string) {
+  return basePath + path.replace(/^\//, '');
+}
+
+function homeHref(basePath: string, homePage: boolean, section: string) {
+  return `${homePage ? '' : basePath}#${section}`;
+}
+
+function Brand({ basePath, homePage }: { basePath: string; homePage: boolean }) {
+  return <a className="brand" href={homeHref(basePath, homePage, 'home')} aria-label={brand + ' home'}>
+    <img src={basePath + 'emblem.jpg'} alt="" width="52" height="42" />
+    <span>Visa <b>Advise</b> Me</span>
+  </a>;
+}
+
+export function SiteHeader({ basePath, homePage = true, resetEnquiry, activeSection }: { basePath: string; homePage?: boolean; resetEnquiry?: () => void; activeSection?: ContentType }) {
+  const [open, setOpen] = useState(false);
+  return <header className="site-header" onKeyDown={(event) => {
+    if (event.key === 'Escape' && open) {
+      setOpen(false);
+      document.getElementById('menu-toggle')?.focus();
+    }
+  }}>
+    <div className="shell header-inner">
+      <Brand basePath={basePath} homePage={homePage} />
+      <button className="menu-toggle" id="menu-toggle" type="button" aria-expanded={open} aria-controls="primary-nav"
+        aria-label={open ? 'Close menu' : 'Open menu'} onClick={() => setOpen(!open)}>
+        {open ? <X size={23} /> : <Menu size={23} />}
+      </button>
+      <nav id="primary-nav" aria-label="Main navigation" className={open ? 'navigation is-open' : 'navigation'}>
+        {nav.map(([label, id]) => <a href={homeHref(basePath, homePage, id)} key={id} onClick={() => {
+          setOpen(false);
+          if (id === 'contact') resetEnquiry?.();
+        }}>{label}</a>)}
+        {editorialNav.map(({ label, path, section }) => <a key={path} href={siteHref(basePath, path)} aria-current={activeSection === section ? 'location' : undefined} onClick={() => setOpen(false)}>{label}</a>)}
+        <a href={homeHref(basePath, homePage, 'contact')} className="button button-small" onClick={() => {
+          setOpen(false);
+          resetEnquiry?.();
+        }}>Get Started <ArrowRight size={16} /></a>
+      </nav>
+    </div>
+  </header>;
+}
+
+function FooterLink({ label, href }: { label: string; href?: string }) {
+  return href ? <a href={href}>{label}</a> : <span className="placeholder">{label} (pending)</span>;
+}
+
+export function SiteFooter({ basePath, year, homePage = true }: { basePath: string; year: number; homePage?: boolean }) {
+  return <footer className="shell footer">
+    <div className="footer-grid">
+      <div><Brand basePath={basePath} homePage={homePage} /><p className="footer-description">Personalised guidance for your UK visa application.</p></div>
+      <div><h2>Explore</h2>{nav.slice(1).map(([label, id]) => <a href={homeHref(basePath, homePage, id)} key={id}>{label}</a>)}{editorialNav.map(({ label, path }) => <a href={siteHref(basePath, path)} key={path}>{label}</a>)}</div>
+      <div><h2>Visa services</h2>{services.map(({ id, title }) => <a href={homeHref(basePath, homePage, id)} key={id}>{title}</a>)}</div>
+      <div><h2>Get in touch</h2>
+        <p className="placeholder">Nairobi, Kenya<br />London, United Kingdom</p>
+        <FooterLink label={'WhatsApp ' + contact.whatsapp} href={whatsappUrl} />
+        <FooterLink label={contact.email || 'Email'} href={contact.email ? 'mailto:' + contact.email : undefined} />
+        {contact.phone && <FooterLink label={contact.phone} href={'tel:' + contact.phone.replace(/[\s()-]/g, '')} />}
+      </div>
+    </div>
+    <div className="footer-base">
+      <span>© {year} {brand}</span>
+      <div className="flex flex-wrap gap-x-5 gap-y-2">
+        <FooterLink label="Privacy Policy" href={contact.privacy} />
+        <FooterLink label="Terms & Conditions" href={contact.terms} />
+        <a href="https://creativecommons.org/licenses/by-sa/4.0/">Photo licence</a>
+      </div>
+    </div>
+  </footer>;
+}

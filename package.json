@@ -2,7 +2,30 @@
   "name": "visa-advise-me",
   "private": true,
   "type": "module",
-  "scripts": {"dev": "vite", "build": "tsc --noEmit && vite build", "preview": "vite preview"},
-  "dependencies": {"react": "^19.2.0", "react-dom": "^19.2.0", "lucide-react": "^0.468.0"},
-  "devDependencies": {"@types/react": "^19.2.0", "@types/react-dom": "^19.2.0", "@tailwindcss/vite": "^4.1.0", "tailwindcss": "^4.1.0", "typescript": "^5.9.0", "vite": "^7.2.0"}
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && node tools/build-site.mjs",
+    "preview": "vite preview",
+    "check:sanity": "node tools/check-sanity.mjs",
+    "check:ssg": "node --test tools/static-site.test.mjs",
+    "check:editorial": "node tools/check-editorial.mjs",
+    "check:listings": "node tools/check-listings.mjs"
+  },
+  "dependencies": {
+    "@portabletext/react": "^8.0.3",
+    "@sanity/client": "^8.18.0",
+    "@sanity/image-url": "^2.2.0",
+    "groq": "7.1.0",
+    "lucide-react": "^0.468.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "tailwindcss": "^4.1.0",
+    "typescript": "^5.9.0",
+    "vite": "^7.2.0"
+  }
 }

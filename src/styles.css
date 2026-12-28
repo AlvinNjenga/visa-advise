@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@source not "../studio";
 
 @theme {
   --color-ink: #10294b;
@@ -31,8 +32,8 @@ a, button, summary { -webkit-tap-highlight-color: transparent; }
 .brand { @apply inline-flex shrink-0 items-center gap-2 text-lg font-bold tracking-tight; }
 .brand b { @apply text-red; }
 .brand img { width: 52px; height: 42px; object-fit: contain; }
-.navigation { @apply flex items-center gap-7 text-sm font-semibold; }
-.navigation > a:not(.button):hover, footer a:hover, figcaption a:hover { @apply text-red; }
+.navigation { @apply flex items-center gap-5 text-sm font-semibold; }
+.navigation > a[aria-current], .navigation > a:not(.button):hover, footer a:hover, figcaption a:hover { @apply text-red; }
 .menu-toggle { display: none; }
 .button { @apply inline-flex min-h-13 items-center justify-center gap-4 bg-red px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-[#981228]; }
 .button-small { @apply min-h-11 px-4; }
@@ -125,7 +126,9 @@ details[open] .open-icon { display: block; }
 
 @media (max-width: 1023px) {
   .hero-grid { grid-template-columns: 1fr; }
-  .navigation { display: none; position: absolute; inset: 100% 0 auto; padding: 1.1rem 1.5rem 1.5rem; background: white; border-bottom: 1px solid var(--color-line); }
+}
+@media (max-width: 1199px) {
+  .navigation { display: none; position: absolute; inset: 100% 0 auto; padding: 1.1rem 1.5rem 1.5rem; background: white; border-bottom: 1px solid var(--color-line); max-height: calc(100dvh - 78px); overflow-y: auto; }
   .navigation.is-open { display: grid; gap: .25rem; }
   .navigation > a:not(.button) { padding: .7rem 0; }
   .navigation .button { justify-self: start; margin-top: .6rem; }

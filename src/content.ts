@@ -8,6 +8,8 @@ export const contact = {
   terms: import.meta.env.VITE_TERMS_URL?.trim(),
 };
 
+export const whatsappUrl = 'https://wa.me/' + contact.whatsapp.replace(/\D/g, '');
+
 export const nav = [
   ['Home', 'home'], ['Our Services', 'services'], ['Pricing', 'pricing'], ['How It Works', 'process'],
   ['About Us', 'about'], ['Contact', 'contact'],
@@ -22,19 +24,19 @@ export const principles = [
 export const services = [
   {
     id: 'visitor', title: 'Visitor Visa', purpose: 'Visit the UK',
-    photo: { src: import.meta.env.BASE_URL + 'visa-visitor.jpg', alt: 'A family taking a selfie beside the Thames with Big Ben in the background' },
+    photo: { src: 'visa-visitor.jpg', alt: 'A family taking a selfie beside the Thames with Big Ben in the background' },
     description: 'Planning a holiday, family visit or special occasion in the UK from Kenya?',
     topics: ['Eligibility and visitor visa requirements', 'Financial evidence and supporting documents', 'Genuine visitor considerations', 'Preparing a clear, well-supported application'],
   },
   {
     id: 'partner', title: 'Spouse & Partner Visa', purpose: 'Join your partner',
-    photo: { src: import.meta.env.BASE_URL + 'visa-partner.jpg', alt: 'A couple embracing and smiling outdoors' },
+    photo: { src: 'visa-partner.jpg', alt: 'A couple embracing and smiling outdoors' },
     description: 'For people planning to join their spouse or partner in the UK.',
     topics: ['Relationship and eligibility requirements', 'Financial and accommodation evidence', 'Supporting evidence of your relationship', 'The application process and documents'],
   },
   {
     id: 'student', title: 'Student Visa', purpose: 'Study in the UK',
-    photo: { src: import.meta.env.BASE_URL + 'visa-student.jpg', alt: 'A graduate celebrating in her cap and gown' },
+    photo: { src: 'visa-student.jpg', alt: 'A graduate celebrating in her cap and gown' },
     description: 'For students planning to study at an eligible UK educational institution.',
     topics: ['Student visa eligibility', 'Financial and supporting documents', 'Confirmation of Acceptance for Studies (CAS)', 'Preparing for the application process'],
   },
