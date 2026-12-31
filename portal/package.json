@@ -1,0 +1,29 @@
+{
+  "name": "visa-advise-customer-portal",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently --kill-others --names worker,frontend \"npm:dev:backend\" \"npm:dev:frontend\"",
+    "dev:frontend": "vite",
+    "dev:backend": "wrangler dev --config backend/wrangler.jsonc",
+    "typecheck": "tsc --noEmit",
+    "build": "npm run typecheck && vite build",
+    "check:openrouter": "node --env-file=backend/.dev.vars scripts/check-openrouter.mjs"
+  },
+  "dependencies": {
+    "lucide-react": "^0.468.0",
+    "openai": "^7.83.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "react-router-dom": "^7.9.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "concurrently": "^9.2.0",
+    "typescript": "^5.9.0",
+    "vite": "^7.2.0",
+    "wrangler": "^4.50.0"
+  }
+}

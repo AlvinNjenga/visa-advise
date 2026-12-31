@@ -1,0 +1,7 @@
+DEMO_AUTH_ENABLED=true
+DEMO_EMAIL=demo@example.test
+DEMO_PASSWORD=PortalDemo2026!
+
+OPENROUTER_API_KEY=
+OPENROUTER_EXTRACTION_MODEL=nvidia/nemotron-3.5-super-vl:free
+OPENROUTER_REPORT_MODEL=z-ai/glm-5.3:free
