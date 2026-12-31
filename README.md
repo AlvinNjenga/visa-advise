@@ -34,6 +34,8 @@ Copy `.env.example` to `.env.local` to override the email address or set a phone
 
 See [design decisions](DESIGN.md) and the [work log](WORKLOG.md).
 
+See the [product roadmap](PRODUCT-ROADMAP.md) for the customer journey and planned visa tools, and the [customer portal implementation plan](CUSTOMER-PORTAL.md) for technical milestones.
+
 ## Search metadata and indexing
 
 Every generated page receives its own title, description, canonical URL, social sharing metadata and applicable JSON-LD structured data. Article SEO fields come from Sanity with content fallbacks. Category and pagination pages have their own URLs. `dist/sitemap.xml` is generated from the static route registry, and `dist/robots.txt` allows crawling so search engines can read the preview `noindex` tag. The `--indexable` release option enables indexing and adds the sitemap URL to `robots.txt`.

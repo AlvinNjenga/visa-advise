@@ -1,5 +1,7 @@
 import { authenticate, getSession, revokeSession, sessionCookie, SESSION_DURATION_MS, type AuthEnvironment } from './auth';
 import { checkModel, OpenRouterError, type OpenRouterEnvironment } from './openrouter';
+import { getUploadedStatement, removeUploadedStatement, uploadStatement, UploadError } from './financial-checker';
+import { AssessmentError, extractStatement, generateReport, getAssessment } from './assessment';
 
 function json(body: object, status = 200, headers: HeadersInit = {}) {
   return Response.json(body, {
@@ -17,11 +19,14 @@ function isLocalRequest(request: Request) {
   return url.hostname === '127.0.0.1' || url.hostname === 'localhost';
 }
 
-function sameOriginMutation(request: Request) {
+function isSameOrigin(request: Request) {
   const origin = request.headers.get('Origin');
   const frontendOrigins = ['http://127.0.0.1:5173', 'http://localhost:5173'];
-  return (!origin || origin === new URL(request.url).origin || frontendOrigins.includes(origin)) &&
-    request.headers.get('Content-Type')?.split(';')[0].trim() === 'application/json';
+  return !origin || origin === new URL(request.url).origin || frontendOrigins.includes(origin);
+}
+
+function sameOriginMutation(request: Request) {
+  return isSameOrigin(request) && request.headers.get('Content-Type')?.split(';')[0].trim() === 'application/json';
 }
 
 export default {
@@ -74,6 +79,50 @@ export default {
     if (pathname === '/api/auth/session') {
       if (request.method !== 'GET') return methodNotAllowed('GET');
       return json(session);
+    }
+
+    if (pathname === '/api/financial-checker/upload') {
+      if (request.method === 'GET') {
+        return json({ document: getUploadedStatement(session)?.receipt ?? null });
+      }
+      if (request.method === 'DELETE') {
+        if (!sameOriginMutation(request)) return json({ error: 'Invalid request origin or content type' }, 403);
+        removeUploadedStatement(session);
+        return json({ document: null });
+      }
+      if (request.method !== 'POST') return json({ error: 'Method not allowed' }, 405, { Allow: 'GET, POST, DELETE' });
+      // Treat the PDF as the raw body of this single-file endpoint.
+      if (!isSameOrigin(request)) {
+        return json({ error: 'Invalid request origin' }, 403);
+      }
+      try {
+        return json({ document: await uploadStatement(request, session) }, 201);
+      } catch (error) {
+        if (error instanceof UploadError) return json({ error: error.message }, error.status);
+        return json({ error: 'Unable to receive the document. Please try again.' }, 500);
+      }
+    }
+
+    if (pathname === '/api/financial-checker/assessment') {
+      const upload = getUploadedStatement(session);
+      if (request.method === 'GET') return json({ assessment: upload ? getAssessment(upload) : null });
+      if (request.method !== 'POST') return methodNotAllowed('GET, POST');
+      if (!sameOriginMutation(request)) return json({ error: 'Invalid request origin or content type' }, 403);
+      if (!upload) return json({ error: 'Upload a valid statement first.' }, 409);
+      let body: { stage?: unknown; documentId?: unknown } | null;
+      try { body = await request.json(); } catch { return json({ error: 'Invalid request' }, 400); }
+      if (body?.documentId !== upload.receipt.id) return json({ error: 'The uploaded document has changed.' }, 409);
+      if (body.stage !== 'extraction' && body.stage !== 'report') return json({ error: 'Invalid assessment stage.' }, 400);
+      try {
+        const assessment = body.stage === 'extraction' ? await extractStatement(upload, env) : await generateReport(upload, env);
+        return json({ assessment });
+      } catch (error) {
+        if (error instanceof OpenRouterError || error instanceof AssessmentError) {
+          const headers: HeadersInit = error instanceof OpenRouterError && error.retryAfter ? { 'Retry-After': error.retryAfter } : {};
+          return json({ error: error.message, assessment: getAssessment(upload) }, error.status, headers);
+        }
+        return json({ error: 'Unable to complete assessment.', assessment: getAssessment(upload) }, 502);
+      }
     }
 
     if (pathname === '/api/openrouter/check') {

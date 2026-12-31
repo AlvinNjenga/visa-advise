@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { BrowserRouter, NavLink, Route, Routes, Link, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { ArrowUpRight, ClipboardList, FileText, LayoutDashboard, Menu, Calculator, Settings, UserRound, X, LogOut } from 'lucide-react';
 import { readSession, signIn, signOut, type Session } from './auth';
+import { FinancialChecker } from './FinancialChecker';
 import './styles.css';
 
 const navigation = [
@@ -187,7 +188,7 @@ function App() {
         <Routes>
           <Route path="/" element={<Overview />} />
           <Route path="/applications" element={<Placeholder title="Applications" description="Manage your visa applications." detail="No applications yet" icon={ClipboardList} />} />
-          <Route path="/financial-checker" element={<Placeholder title="Financial Checker" description="Review financial evidence for your visa application." detail="Financial Checker is in development" icon={Calculator} />} />
+          <Route path="/financial-checker" element={<FinancialChecker />} />
           <Route path="/documents" element={<Placeholder title="Documents" description="Manage supporting evidence for your applications." detail="No documents yet" icon={FileText} />} />
           <Route path="/account" element={<><div className="page-heading"><h1>Account &amp; settings</h1><p>Manage your account details and preferences.</p></div><section className="account-card"><UserRound size={28} /><div><h2>{session.user.name}</h2><p>{session.user.email}</p></div></section></>} />
           <Route path="*" element={<Placeholder title="Page not found" description="This page is unavailable." detail="Return to your dashboard" icon={LayoutDashboard} />} />

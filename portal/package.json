@@ -8,14 +8,18 @@
     "dev:backend": "wrangler dev --config backend/wrangler.jsonc",
     "typecheck": "tsc --noEmit",
     "build": "npm run typecheck && vite build",
-    "check:openrouter": "node --env-file=backend/.dev.vars scripts/check-openrouter.mjs"
+    "check:openrouter": "node --env-file=backend/.dev.vars scripts/check-openrouter.mjs",
+    "check:upload": "node --env-file=backend/.dev.vars scripts/check-upload.mjs",
+    "check:assessment": "node --env-file=backend/.dev.vars scripts/check-assessment.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",
     "openai": "^7.83.0",
+    "pdf-lib": "^1.17.1",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
-    "react-router-dom": "^7.9.0"
+    "react-router-dom": "^7.9.0",
+    "zod": "^4.6.6"
   },
   "devDependencies": {
     "@types/node": "^24.0.0",

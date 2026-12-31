@@ -1,0 +1,201 @@
+{
+  "fictional": true,
+  "currency": "KES",
+  "accountHolder": "Demo Customer",
+  "accountReference": "DEMO-KE-0001",
+  "statementStart": "2026-09-01",
+  "statementEnd": "2026-11-30",
+  "openingBalanceKes": 45000,
+  "totalCreditsKes": 375000,
+  "totalDebitsKes": 147200,
+  "closingBalanceKes": 272800,
+  "salaryTotalKes": 255000,
+  "largeDeposit": {
+    "date": "2026-10-20",
+    "amountKes": 120000
+  },
+  "transactions": [
+    {
+      "date": "2026-09-01",
+      "description": "Salary - Demo Employers Ltd",
+      "creditKes": 85000,
+      "debitKes": 0,
+      "balanceKes": 130000
+    },
+    {
+      "date": "2026-09-03",
+      "description": "Monthly rent",
+      "creditKes": 0,
+      "debitKes": 25000,
+      "balanceKes": 105000
+    },
+    {
+      "date": "2026-09-07",
+      "description": "Groceries",
+      "creditKes": 0,
+      "debitKes": 6500,
+      "balanceKes": 98500
+    },
+    {
+      "date": "2026-09-10",
+      "description": "Transport",
+      "creditKes": 0,
+      "debitKes": 3200,
+      "balanceKes": 95300
+    },
+    {
+      "date": "2026-09-14",
+      "description": "Electricity and water",
+      "creditKes": 0,
+      "debitKes": 2800,
+      "balanceKes": 92500
+    },
+    {
+      "date": "2026-09-21",
+      "description": "Mobile transfer - household",
+      "creditKes": 0,
+      "debitKes": 4500,
+      "balanceKes": 88000
+    },
+    {
+      "date": "2026-09-28",
+      "description": "Restaurant and personal spending",
+      "creditKes": 0,
+      "debitKes": 4200,
+      "balanceKes": 83800
+    },
+    {
+      "date": "2026-09-30",
+      "description": "Monthly account fee",
+      "creditKes": 0,
+      "debitKes": 200,
+      "balanceKes": 83600
+    },
+    {
+      "date": "2026-10-01",
+      "description": "Salary - Demo Employers Ltd",
+      "creditKes": 85000,
+      "debitKes": 0,
+      "balanceKes": 168600
+    },
+    {
+      "date": "2026-10-03",
+      "description": "Monthly rent",
+      "creditKes": 0,
+      "debitKes": 25000,
+      "balanceKes": 143600
+    },
+    {
+      "date": "2026-10-08",
+      "description": "Groceries",
+      "creditKes": 0,
+      "debitKes": 7200,
+      "balanceKes": 136400
+    },
+    {
+      "date": "2026-10-12",
+      "description": "Transport",
+      "creditKes": 0,
+      "debitKes": 3500,
+      "balanceKes": 132900
+    },
+    {
+      "date": "2026-10-16",
+      "description": "Electricity and water",
+      "creditKes": 0,
+      "debitKes": 3100,
+      "balanceKes": 129800
+    },
+    {
+      "date": "2026-10-20",
+      "description": "Incoming transfer - Demo Sender",
+      "creditKes": 120000,
+      "debitKes": 0,
+      "balanceKes": 249800
+    },
+    {
+      "date": "2026-10-23",
+      "description": "Mobile transfer - household",
+      "creditKes": 0,
+      "debitKes": 5000,
+      "balanceKes": 244800
+    },
+    {
+      "date": "2026-10-28",
+      "description": "Personal spending",
+      "creditKes": 0,
+      "debitKes": 4300,
+      "balanceKes": 240500
+    },
+    {
+      "date": "2026-10-31",
+      "description": "Monthly account fee",
+      "creditKes": 0,
+      "debitKes": 200,
+      "balanceKes": 240300
+    },
+    {
+      "date": "2026-11-02",
+      "description": "Salary - Demo Employers Ltd",
+      "creditKes": 85000,
+      "debitKes": 0,
+      "balanceKes": 325300
+    },
+    {
+      "date": "2026-11-03",
+      "description": "Monthly rent",
+      "creditKes": 0,
+      "debitKes": 25000,
+      "balanceKes": 300300
+    },
+    {
+      "date": "2026-11-07",
+      "description": "Groceries",
+      "creditKes": 0,
+      "debitKes": 6800,
+      "balanceKes": 293500
+    },
+    {
+      "date": "2026-11-11",
+      "description": "Transport",
+      "creditKes": 0,
+      "debitKes": 3600,
+      "balanceKes": 289900
+    },
+    {
+      "date": "2026-11-15",
+      "description": "Electricity and water",
+      "creditKes": 0,
+      "debitKes": 3000,
+      "balanceKes": 286900
+    },
+    {
+      "date": "2026-11-18",
+      "description": "Insurance premium",
+      "creditKes": 0,
+      "debitKes": 5500,
+      "balanceKes": 281400
+    },
+    {
+      "date": "2026-11-23",
+      "description": "Mobile transfer - household",
+      "creditKes": 0,
+      "debitKes": 4300,
+      "balanceKes": 277100
+    },
+    {
+      "date": "2026-11-28",
+      "description": "Personal spending",
+      "creditKes": 0,
+      "debitKes": 4100,
+      "balanceKes": 273000
+    },
+    {
+      "date": "2026-11-30",
+      "description": "Monthly account fee",
+      "creditKes": 0,
+      "debitKes": 200,
+      "balanceKes": 272800
+    }
+  ]
+}

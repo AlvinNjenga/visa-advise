@@ -9,7 +9,7 @@ export interface AuthEnvironment {
 
 const customer = { id: 'demo-customer', name: 'Demo Customer' };
 
-interface Session {
+export interface Session {
   user: typeof customer & { email: string };
   expiresAt: number;
 }

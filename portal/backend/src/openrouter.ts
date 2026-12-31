@@ -31,7 +31,7 @@ export function getModel(env: OpenRouterEnvironment, stage: ModelStage) {
   return model;
 }
 
-function createClient(env: OpenRouterEnvironment) {
+function createClient(env: OpenRouterEnvironment, timeout = 60_000) {
   const apiKey = env.OPENROUTER_API_KEY?.trim();
   if (!apiKey) {
     throw new OpenRouterError('OpenRouter API key is not configured', 503);
@@ -41,7 +41,7 @@ function createClient(env: OpenRouterEnvironment) {
     baseURL: 'https://openrouter.ai/api/v1',
     apiKey,
     maxRetries: 0,
-    timeout: 60_000,
+    timeout,
     logLevel: 'off',
   });
 }
@@ -65,11 +65,11 @@ function translateError(error: unknown): OpenRouterError {
   return new OpenRouterError('OpenRouter could not complete the request', 502);
 }
 
-type CompletionInput = Pick<ChatCompletionCreateParamsNonStreaming, 'messages' | 'response_format' | 'max_tokens'>;
+type CompletionInput = Pick<ChatCompletionCreateParamsNonStreaming, 'messages' | 'response_format' | 'max_tokens' | 'temperature'>;
 
-export async function completeFree(env: OpenRouterEnvironment, stage: ModelStage, input: CompletionInput) {
+export async function completeFree(env: OpenRouterEnvironment, stage: ModelStage, input: CompletionInput, options: { parsePdf?: boolean } = {}) {
   const model = getModel(env, stage);
-  const client = createClient(env);
+  const client = createClient(env, options.parsePdf ? 180_000 : 60_000);
 
   // OpenRouter-specific extensions are passed alongside the standard SDK request.
   const request = {
@@ -82,12 +82,12 @@ export async function completeFree(env: OpenRouterEnvironment, stage: ModelStage
     },
     plugins: [
       { id: 'web', enabled: false },
-      { id: 'file-parser', enabled: false },
+      options.parsePdf ? { id: 'file-parser', pdf: { engine: 'cloudflare-ai' } } : { id: 'file-parser', enabled: false },
       { id: 'response-healing', enabled: false },
       { id: 'context-compression', enabled: false },
       { id: 'fusion', enabled: false },
     ],
-    reasoning: { effort: 'low' },
+    reasoning: options.parsePdf ? { enabled: false } : { effort: 'low' },
   };
 
   try {
@@ -97,6 +97,7 @@ export async function completeFree(env: OpenRouterEnvironment, stage: ModelStage
     const content = choice?.message?.content;
 
     if (response.model !== model || !content || choice.finish_reason !== 'stop') {
+      console.warn('OpenRouter incomplete completion', { model: response.model, requestedModel: model, finishReason: choice?.finish_reason, hasContent: !!content, contentLength: content?.length, usage: response.usage });
       throw new OpenRouterError('OpenRouter returned an unexpected or incomplete model response', 502);
     }
     if (usage?.cost !== 0) {

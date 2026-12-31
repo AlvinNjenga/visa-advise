@@ -2,6 +2,8 @@
 
 **Status:** Proposal · 30 December 2026
 
+See [PRODUCT-ROADMAP.md](PRODUCT-ROADMAP.md) for product priorities, the customer journey and planned AI services.
+
 ## 1. Product and scope
 
 Launch `https://portal.visaadviseme.co.uk` as the shared, account-based platform for Visa Advise Me's AI services. Financial Checker is the first service. The public website links to the portal for registration and sign-in.
