@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ArrowRight, Menu, X } from 'lucide-react';
 import { brand, contact, nav, services, whatsappUrl } from './content';
 import type { ContentType } from './editorial/types';
+import { visaGuides } from './visas/routes';
 
 const editorialNav = [{ label: 'Blog', path: '/blog/', section: 'blog' }, { label: 'Resources', path: '/resources/', section: 'resource' }] as const;
 
@@ -20,7 +21,7 @@ function Brand({ basePath, homePage }: { basePath: string; homePage: boolean }) 
   </a>;
 }
 
-export function SiteHeader({ basePath, homePage = true, resetEnquiry, activeSection }: { basePath: string; homePage?: boolean; resetEnquiry?: () => void; activeSection?: ContentType }) {
+export function SiteHeader({ basePath, homePage = true, resetEnquiry, activeSection, launchUpdates = false }: { basePath: string; homePage?: boolean; resetEnquiry?: () => void; activeSection?: ContentType; launchUpdates?: boolean }) {
   const [open, setOpen] = useState(false);
   return <header className="site-header" onKeyDown={(event) => {
     if (event.key === 'Escape' && open) {
@@ -40,10 +41,10 @@ export function SiteHeader({ basePath, homePage = true, resetEnquiry, activeSect
           if (id === 'contact') resetEnquiry?.();
         }}>{label}</a>)}
         {editorialNav.map(({ label, path, section }) => <a key={path} href={siteHref(basePath, path)} aria-current={activeSection === section ? 'location' : undefined} onClick={() => setOpen(false)}>{label}</a>)}
-        <a href={homeHref(basePath, homePage, 'contact')} className="button button-small" onClick={() => {
+        <a href={launchUpdates ? '#launch-updates' : homeHref(basePath, homePage, 'contact')} className="button button-small" onClick={() => {
           setOpen(false);
           resetEnquiry?.();
-        }}>Get Started <ArrowRight size={16} /></a>
+        }}>{launchUpdates ? 'Get launch updates' : 'Get Started'} <ArrowRight size={16} aria-hidden="true" /></a>
       </nav>
     </div>
   </header>;
@@ -58,7 +59,7 @@ export function SiteFooter({ basePath, year, homePage = true }: { basePath: stri
     <div className="footer-grid">
       <div><Brand basePath={basePath} homePage={homePage} /><p className="footer-description">Personalised guidance for your UK visa application.</p></div>
       <div><h2>Explore</h2>{nav.slice(1).map(([label, id]) => <a href={homeHref(basePath, homePage, id)} key={id}>{label}</a>)}{editorialNav.map(({ label, path }) => <a href={siteHref(basePath, path)} key={path}>{label}</a>)}</div>
-      <div><h2>Visa services</h2>{services.map(({ id, title }) => <a href={homeHref(basePath, homePage, id)} key={id}>{title}</a>)}</div>
+      <div><h2>Visa services</h2>{services.map(({ id, title }) => <a href={siteHref(basePath, visaGuides[id].path)} key={id}>{title}</a>)}</div>
       <div><h2>Get in touch</h2>
         <p className="placeholder">Nairobi, Kenya<br />London, United Kingdom</p>
         <FooterLink label={'WhatsApp ' + contact.whatsapp} href={whatsappUrl} />

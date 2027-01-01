@@ -31,9 +31,8 @@ function imageUrl(site, source) {
   return url.href;
 }
 
-function breadcrumb(site, route, section, sectionPath, title) {
-  const items = [{ name: 'Home', path: '/' }, { name: section, path: sectionPath }];
-  if (route.path !== sectionPath) items.push({ name: title, path: route.path });
+function breadcrumb(site, ...trail) {
+  const items = [{ name: 'Home', path: '/' }, ...trail];
   return {
     '@type': 'BreadcrumbList',
     itemListElement: items.map(({ name, path }, index) => ({ '@type': 'ListItem', position: index + 1, name, item: canonicalUrl(site, path) })),
@@ -52,17 +51,27 @@ export function pageSeo(route, site, indexable = false) {
   let type = 'website';
   if (page.kind === 'home') {
     graph.push({ '@type': 'WebSite', name: brand, url: site, publisher: { '@id': organization['@id'] } });
+  } else if (page.kind === 'visa') {
+    description = route.description;
+    image = imageUrl(site, route.image.src);
+    imageAlt = route.image.alt;
+    graph.push(
+      { '@type': 'WebPage', name: title, description, url: canonical, publisher: { '@id': organization['@id'] } },
+      breadcrumb(site, { name: 'Resources', path: '/resources/' }, { name: route.name, path }),
+    );
   } else if (page.kind === 'listing' || page.kind === 'detail') {
     const contentType = page.kind === 'detail' ? page.article.contentType : page.contentType;
     const section = contentType === 'blog' ? 'Blog' : 'Educational resources';
     const sectionPath = contentType === 'blog' ? '/blog/' : '/resources/';
+    const sectionCrumb = { name: section, path: sectionPath };
     if (page.kind === 'listing') {
       const topic = page.filters.find(filter => filter.slug === page.activeCategory && filter.slug !== null);
       description = contentType === 'blog' ? 'UK visa updates, explanations and practical advice for applicants in Kenya.' : 'Guides, checklists and educational resources to help you prepare for your UK visa application.';
       if (topic) description = `${topic.label} — ${description}`;
       if (page.pageNumber > 1) description += ` Page ${page.pageNumber}.`;
       graph.push({ '@type': 'CollectionPage', name: title, description, url: canonical });
-      graph.push(breadcrumb(site, route, section, sectionPath, [topic?.label, page.pageNumber > 1 ? `Page ${page.pageNumber}` : null].filter(Boolean).join(' – ') || section));
+      const listingName = [topic?.label, page.pageNumber > 1 ? `Page ${page.pageNumber}` : null].filter(Boolean).join(' – ') || section;
+      graph.push(path === sectionPath ? breadcrumb(site, sectionCrumb) : breadcrumb(site, sectionCrumb, { name: listingName, path }));
     } else {
       const article = page.article;
       description = article.seo.description;
@@ -77,7 +86,7 @@ export function pageSeo(route, site, indexable = false) {
         ...(article.featuredImage ? { image: imageUrl(site, article.featuredImage.src) } : {}),
         ...(article.sources.length ? { citation: article.sources.map(source => source.url) } : {}),
       };
-      graph.push(structuredArticle, breadcrumb(site, route, section, sectionPath, article.title));
+      graph.push(structuredArticle, breadcrumb(site, sectionCrumb, { name: article.title, path }));
       if (article.faqs.length) graph.push({ '@type': 'FAQPage', '@id': `${canonical}#detail-faqs`, mainEntity: article.faqs.map(faq => ({ '@type': 'Question', name: faq.question, acceptedAnswer: { '@type': 'Answer', text: faq.answer } })) });
     }
   }

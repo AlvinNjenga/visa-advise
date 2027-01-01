@@ -23,7 +23,9 @@ The editorial content layer is in `src/editorial/` and `src/sanity/`. `npm run c
 
 ## Configure enquiries and footer links
 
-Copy `.env.example` to `.env.local` to override the email address or set a phone number, privacy policy URL or terms URL, then restart Vite or rebuild. These settings are public browser configuration. The primary navigation links to homepage sections, Blog and Resources. Service buttons lead to the contact section. Selecting a service includes its name in the WhatsApp enquiry or email subject.
+Copy `.env.example` to `.env.local` to override the email address or set a phone number, privacy policy URL or terms URL, then restart Vite or rebuild. These settings are public browser configuration. The primary navigation links to homepage sections, Blog and Resources. The homepage services, Resources landing page and site footer link to the guides at `/resources/uk-visitor-visa/`, `/resources/uk-student-visa/` and `/resources/uk-spouse-visa/`. The service enquiry links include the service name in the WhatsApp enquiry or email subject.
+
+The visa guides offer launch updates for the free eligibility assessment and document checker. By default, visitors can send a prefilled signup request to the contact inbox, where requests can be collected for the launch. To use a hosted email signup form, set `VITE_VISA_LAUNCH_SIGNUP_URL` locally or the `VISA_LAUNCH_SIGNUP_URL` repository variable for GitHub Pages. Use the public signup URL for a form dedicated to these launch updates.
 
 ## Before publishing
 

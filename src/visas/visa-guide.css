@@ -1,0 +1,175 @@
+.visa-hero {
+  background: var(--color-paper);
+  padding-block: 1.5rem 0;
+}
+
+.visa-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem;
+  color: var(--color-muted);
+  font-size: .875rem;
+}
+
+.visa-breadcrumb a:hover,
+.visa-sidebar a:hover {
+  color: var(--color-red);
+  text-decoration: underline;
+}
+
+.visa-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .9fr);
+  align-items: center;
+  gap: clamp(2rem, 6vw, 6rem);
+  padding-block: clamp(2rem, 6vw, 5rem);
+}
+
+.visa-hero h1 {
+  font-size: clamp(2.75rem, 5.7vw, 5.5rem);
+}
+
+.visa-hero-grid p {
+  margin-block: 1.5rem;
+  max-width: 36rem;
+  color: var(--color-muted);
+  font-size: 1.125rem;
+  line-height: 1.65;
+}
+
+.visa-hero-photo {
+  aspect-ratio: 4 / 3;
+  background: #e4e8eb;
+  overflow: hidden;
+}
+
+.visa-hero-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.visa-hero-photo.visitor img { object-position: left center; }
+.visa-hero-photo.partner img { object-position: right center; }
+.visa-hero-photo.student img { object-position: center 15%; }
+
+.visa-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  padding-block: 1.5rem;
+  border-top: 1px solid var(--color-line);
+}
+
+.visa-facts dt {
+  color: var(--color-muted);
+  font-size: .875rem;
+  font-weight: 600;
+}
+
+.visa-facts dd { margin-top: .35rem; }
+
+.visa-layout {
+  display: grid;
+  grid-template-columns: minmax(11rem, 1fr) minmax(0, 3.4fr);
+  gap: clamp(1.75rem, 6vw, 6rem);
+  padding-block: clamp(2.5rem, 7vw, 6rem);
+}
+
+.visa-sidebar nav {
+  position: sticky;
+  top: 7rem;
+  border-top: 2px solid var(--color-ink);
+  padding-top: 1rem;
+  font-size: .9375rem;
+}
+
+.visa-sidebar p { font-weight: 700; }
+.visa-sidebar ul { display: grid; gap: .75rem; margin-top: 1rem; }
+.visa-article { max-width: 50rem; }
+
+.visa-section {
+  padding-bottom: 2.25rem;
+  margin-bottom: 2.25rem;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.visa-article h2 { font-size: clamp(2rem, 4vw, 3.4rem); }
+
+.visa-section > p,
+.visa-evidence {
+  margin-top: 1rem;
+  color: var(--color-muted);
+  line-height: 1.7;
+}
+
+.visa-evidence {
+  display: grid;
+  gap: .5rem;
+  padding-left: 1.25rem;
+  list-style: disc;
+}
+
+.visa-sources {
+  display: grid;
+  justify-items: start;
+  gap: .45rem;
+  margin-top: 1.25rem;
+  font-size: .9rem;
+  font-weight: 600;
+}
+
+.visa-sources a,
+.visa-privacy {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.visa-sources a:hover,
+.visa-privacy:hover { color: var(--color-red); }
+.visa-section .faq-list { margin-top: 1.25rem; }
+.visa-section .faq-list details:last-child { border-bottom: 0; }
+
+.visa-launch {
+  display: grid;
+  gap: 1.5rem;
+  padding: clamp(1.3rem, 4vw, 3rem);
+  border-top: 4px solid var(--color-red);
+  background: var(--color-paper);
+}
+
+.visa-launch p {
+  margin-top: .45rem;
+  color: var(--color-muted);
+  line-height: 1.55;
+}
+
+.visa-launch ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.visa-launch li { display: flex; gap: .65rem; }
+.visa-launch li svg { flex-shrink: 0; color: var(--color-red); }
+.visa-launch .visa-signup-note { font-size: .875rem; overflow-wrap: anywhere; }
+.visa-privacy { display: inline-block; margin-top: .55rem; font-size: .875rem; }
+
+.visa-related {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem 1.75rem;
+  margin-top: 2.5rem;
+}
+
+.visa-related h2 { width: 100%; font-size: 1.875rem; }
+
+@media (max-width: 760px) {
+  .visa-hero-grid, .visa-layout { grid-template-columns: minmax(0, 1fr); }
+  .visa-hero-photo { aspect-ratio: 16 / 10; }
+  .visa-sidebar nav { position: static; }
+  .visa-sidebar ul { display: flex; flex-wrap: wrap; }
+}
+
+@media (max-width: 480px) {
+  .visa-facts, .visa-launch ul { grid-template-columns: minmax(0, 1fr); }
+  .visa-facts { gap: .8rem; }
+  .visa-launch .button { text-align: center; }
+}

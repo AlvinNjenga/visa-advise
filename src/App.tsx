@@ -3,7 +3,8 @@ import { ArrowDown, ArrowRight, Check, Minus, Plus } from 'lucide-react';
 import { brand, contact, faqs, fees, principles, services, steps, whatsappUrl } from './content';
 import { assessmentEmail } from './assessmentEmail';
 import { zohoAction, zohoFields, flags } from './zoho';
-import { SiteHeader, SiteFooter } from './site-chrome';
+import { SiteHeader, SiteFooter, siteHref } from './site-chrome';
+import { visaGuides } from './visas/routes';
 
 const photoSource = 'https://commons.wikimedia.org/wiki/File:Palace_of_Westminster_from_the_dome_on_Methodist_Central_Hall.jpg';
 
@@ -57,7 +58,10 @@ function Services({ selectService, basePath }: { selectService: (id: string) => 
             <h3>{title}</h3>
             <p className="service-description">{description}</p>
             <ul>{topics.map((topic) => <li key={topic}>{topic}</li>)}</ul>
-            <a className="inline-link" href="#contact" aria-label={'Enquire about ' + title} onClick={() => selectService(id)}>Enquire Now <ArrowRight size={16} /></a>
+            <div className="service-actions">
+              <a className="inline-link" href={siteHref(basePath, visaGuides[id].path)} aria-label={title + ' guide'}>Read the visa guide <ArrowRight size={16} aria-hidden="true" /></a>
+              <a href="#contact" aria-label={'Enquire about ' + title} onClick={() => selectService(id)}>Enquire now</a>
+            </div>
           </article>
         ))}
       </div>

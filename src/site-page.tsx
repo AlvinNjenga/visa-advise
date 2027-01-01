@@ -3,8 +3,10 @@ import { DetailPage } from './editorial/DetailPage';
 import type { DetailPageData } from './editorial/details';
 import { ListingPage } from './editorial/ListingPage';
 import type { ListingPageData } from './editorial/listings';
+import { VisaGuidePage } from './visas/VisaGuidePage';
+import type { VisaPageData } from './visas/routes';
 
-export type PageData = { kind: 'home' } | ListingPageData | DetailPageData;
+export type PageData = { kind: 'home' } | ListingPageData | DetailPageData | VisaPageData;
 
 export interface PageProps {
   page: PageData;
@@ -22,5 +24,7 @@ export function SitePage({ page, basePath, year }: PageProps) {
       return <DetailPage data={page} basePath={basePath} year={year} />;
     case 'listing':
       return <ListingPage data={page} basePath={basePath} year={year} />;
+    case 'visa':
+      return <VisaGuidePage data={page} basePath={basePath} year={year} />;
   }
 }

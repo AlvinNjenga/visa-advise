@@ -40,7 +40,7 @@ export const services = [
     description: 'For students planning to study at an eligible UK educational institution.',
     topics: ['Student visa eligibility', 'Financial and supporting documents', 'Confirmation of Acceptance for Studies (CAS)', 'Preparing for the application process'],
   },
-];
+] as const;
 
 export const fees = [
   {

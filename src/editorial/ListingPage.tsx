@@ -2,6 +2,7 @@ import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { SiteFooter, SiteHeader, siteHref } from '../site-chrome';
 import { listingPath, listingSections, type ListingPageData } from './listings';
 import type { ArticleSummary } from './types';
+import { createVisaPages } from '../visas/routes';
 import './listing.css';
 
 const dateFormatter = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
@@ -58,6 +59,14 @@ export function ListingPage({ data, basePath, year }: { data: ListingPageData; b
         </div>
       </section>
       <section className="shell editorial-listing" aria-label={section.title}>
+        {data.contentType === 'resource' && !data.activeCategory && data.pageNumber === 1 && (
+          <section className="editorial-visa-guides" aria-labelledby="editorial-visa-guides-heading">
+            <h2 id="editorial-visa-guides-heading" className="editorial-section-heading">UK visa route guides</h2>
+            <ul>{createVisaPages().map(({ path, name }) => <li key={path}>
+              <a className="inline-link" href={siteHref(basePath, path)}>{name} <ArrowRight size={16} aria-hidden="true" /></a>
+            </li>)}</ul>
+          </section>
+        )}
         {data.filters.length > 1 && <nav className="editorial-filters" aria-label="Filter by topic">
           {data.filters.map(filter => <a key={filter.id ?? 'all'} href={siteHref(basePath, filter.path)} aria-current={filter.slug === data.activeCategory ? 'page' : undefined}>
             {filter.label} <span>{filter.count}</span>

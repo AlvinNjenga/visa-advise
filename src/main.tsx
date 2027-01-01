@@ -1,5 +1,6 @@
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import { homePage, SitePage, type PageProps } from './site-page';
+import { createVisaPages } from './visas/routes';
 import './styles.css';
 
 const root = document.getElementById('root')!;
@@ -15,7 +16,12 @@ if (generatedData?.textContent) {
   const pathname = window.location.pathname.startsWith(basePath) ? '/' + window.location.pathname.slice(basePath.length) : window.location.pathname;
   const path = pathname.endsWith('/') ? pathname : pathname + '/';
 
-  if (import.meta.env.DEV && /^\/(blog|resources)\//.test(path)) {
+  const visaRoute = createVisaPages().find((route) => route.path === path);
+
+  if (visaRoute) {
+    document.title = visaRoute.title;
+    browserRoot.render(<SitePage page={visaRoute.page} basePath={basePath} year={year} />);
+  } else if (import.meta.env.DEV && /^\/(blog|resources)\//.test(path)) {
     browserRoot.render(<main className="shell section" role="status">Loading published content…</main>);
     void Promise.all([
       import('./editorial/listings'),

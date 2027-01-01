@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { createStaticDocuments } from './static-site.mjs';
+import { seoFiles } from './seo.mjs';
 
 const template = '<html><head><link rel="stylesheet" href="./assets/site.css"></head><body><div id="root"></div><script src="./assets/site.js"></script></body></html>';
 const home = { path: '/', page: { kind: 'home' } };
@@ -59,4 +60,30 @@ test('SEO markup is escaped, unique and preserves the preview indexing setting',
   assert.equal((release.html.match(/type="application\/ld\+json"/g) ?? []).length, 1);
   assert.match(release.html, /name="robots" content="index, follow"/);
   assert.doesNotMatch(release.html, /name="robots" content="noindex"/);
+});
+
+test('visa guides receive route-specific metadata, breadcrumbs and a sitemap entry', () => {
+  const route = {
+    path: '/resources/uk-visitor-visa/',
+    page: { kind: 'visa', route: 'visitor' },
+    name: 'UK Standard Visitor visa',
+    title: 'UK Standard Visitor visa from Kenya | Visa Advise Me',
+    description: 'Eligibility and supporting documents for visitors from Kenya.',
+    image: { src: 'visa-visitor.jpg', alt: 'Visitors in London' },
+  };
+  const site = 'https://example.com/project/';
+  const pages = [home, route];
+  const [, guide] = createStaticDocuments({
+    template: template.replace('<head>', '<head><title></title>'),
+    pages, base: './', year: 2026, site, indexable: true,
+    renderPage: () => '<main>Visa guide</main>',
+  });
+  assert.equal(guide.file, join('resources', 'uk-visitor-visa', 'index.html'));
+  assert.match(guide.html, /<title>UK Standard Visitor visa from Kenya \| Visa Advise Me<\/title>/);
+  assert.match(guide.html, /name="description" content="Eligibility and supporting documents for visitors from Kenya\."/);
+  assert.match(guide.html, /property="og:image" content="https:\/\/example\.com\/project\/visa-visitor\.jpg"/);
+  const structured = JSON.parse(guide.html.match(/type="application\/ld\+json">(.*?)<\/script>/s)[1]);
+  const crumbs = structured['@graph'].find(node => node['@type'] === 'BreadcrumbList');
+  assert.deepEqual(crumbs.itemListElement.map(item => item.name), ['Home', 'Resources', route.name]);
+  assert.ok(seoFiles(pages, site, true)['sitemap.xml'].includes(`<loc>${site}resources/uk-visitor-visa/</loc>`));
 });
