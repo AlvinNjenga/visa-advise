@@ -34,6 +34,15 @@ a, button, summary { -webkit-tap-highlight-color: transparent; }
 .brand img { width: 52px; height: 42px; object-fit: contain; }
 .navigation { @apply flex items-center gap-5 text-sm font-semibold; }
 .navigation > a[aria-current], .navigation > a:not(.button):hover, footer a:hover, figcaption a:hover { @apply text-red; }
+.nav-visa-dropdown { @apply relative border-0; }
+.nav-visa-dropdown summary { @apply justify-start gap-1.5 whitespace-nowrap py-2; }
+.nav-visa-dropdown summary svg { color: inherit; }
+.nav-visa-dropdown[open] summary svg { transform: rotate(180deg); }
+.nav-visa-dropdown :is(summary:hover, a:hover, a[aria-current]),
+.nav-visa-dropdown:has(a[aria-current]) summary { @apply text-red; }
+.nav-visa-dropdown ul { @apply absolute top-full left-0 min-w-56 border border-line bg-white p-1.5 shadow-md; }
+.nav-visa-dropdown a { @apply block px-3 py-2.5; }
+.nav-visa-dropdown a:hover { @apply bg-paper; }
 .menu-toggle { display: none; }
 .button { @apply inline-flex min-h-13 items-center justify-center gap-4 bg-red px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-[#981228]; }
 .button-small { @apply min-h-11 px-4; }
@@ -132,6 +141,8 @@ details[open] .open-icon { display: block; }
   .navigation { display: none; position: absolute; inset: 100% 0 auto; padding: 1.1rem 1.5rem 1.5rem; background: white; border-bottom: 1px solid var(--color-line); max-height: calc(100dvh - 78px); overflow-y: auto; }
   .navigation.is-open { display: grid; gap: .25rem; }
   .navigation > a:not(.button) { padding: .7rem 0; }
+  .nav-visa-dropdown summary { justify-content: space-between; padding: .7rem 0; }
+  .nav-visa-dropdown ul { position: static; min-width: 0; border: 0; border-left: 2px solid var(--color-line); box-shadow: none; }
   .navigation .button { justify-self: start; margin-top: .6rem; }
   .menu-toggle { @apply grid h-11 w-11 cursor-pointer place-items-center border border-line; }
 }

@@ -43,7 +43,7 @@ export function VisaGuidePage({ data, basePath, year }: { data: VisaPageData; ba
 
   return <>
     <a className="skip" href="#main-content">Skip to content</a>
-    <SiteHeader basePath={basePath} homePage={false} activeSection="resource" launchUpdates />
+    <SiteHeader basePath={basePath} homePage={false} activeVisa={route} launchUpdates />
     <main id="main-content" className="visa-guide">
       <header className="visa-hero">
         <div className="shell">

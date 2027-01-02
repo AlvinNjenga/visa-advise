@@ -1,10 +1,11 @@
-import { useState } from 'react';
-import { ArrowRight, Menu, X } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { ArrowRight, ChevronDown, Menu, X } from 'lucide-react';
 import { brand, contact, nav, services, whatsappUrl } from './content';
 import type { ContentType } from './editorial/types';
-import { visaGuides } from './visas/routes';
+import { createVisaPages, visaGuides, type VisaRoute } from './visas/routes';
 
 const editorialNav = [{ label: 'Blog', path: '/blog/', section: 'blog' }, { label: 'Resources', path: '/resources/', section: 'resource' }] as const;
+const visaNav = createVisaPages();
 
 export function siteHref(basePath: string, path: string) {
   return basePath + path.replace(/^\//, '');
@@ -21,28 +22,65 @@ function Brand({ basePath, homePage }: { basePath: string; homePage: boolean }) 
   </a>;
 }
 
-export function SiteHeader({ basePath, homePage = true, resetEnquiry, activeSection, launchUpdates = false }: { basePath: string; homePage?: boolean; resetEnquiry?: () => void; activeSection?: ContentType; launchUpdates?: boolean }) {
+export function SiteHeader({ basePath, homePage = true, resetEnquiry, activeSection, activeVisa, launchUpdates = false }: { basePath: string; homePage?: boolean; resetEnquiry?: () => void; activeSection?: ContentType; activeVisa?: VisaRoute; launchUpdates?: boolean }) {
   const [open, setOpen] = useState(false);
+  const menuToggle = useRef<HTMLButtonElement>(null);
+  const visaDropdown = useRef<HTMLDetailsElement>(null);
+
+  useEffect(() => {
+    function closeOnOutsideClick(event: PointerEvent) {
+      const dropdown = visaDropdown.current;
+      if (dropdown?.open && event.target instanceof Node && !dropdown.contains(event.target)) {
+        dropdown.open = false;
+      }
+    }
+    document.addEventListener('pointerdown', closeOnOutsideClick);
+    return () => document.removeEventListener('pointerdown', closeOnOutsideClick);
+  }, []);
+
+  function closeNavigation() {
+    if (visaDropdown.current) visaDropdown.current.open = false;
+    setOpen(false);
+  }
+
   return <header className="site-header" onKeyDown={(event) => {
-    if (event.key === 'Escape' && open) {
-      setOpen(false);
-      document.getElementById('menu-toggle')?.focus();
+    if (event.key !== 'Escape') return;
+    const dropdown = visaDropdown.current;
+    if (dropdown?.open) {
+      dropdown.open = false;
+      dropdown.querySelector('summary')?.focus();
+    } else if (open) {
+      closeNavigation();
+      menuToggle.current?.focus();
     }
   }}>
     <div className="shell header-inner">
       <Brand basePath={basePath} homePage={homePage} />
-      <button className="menu-toggle" id="menu-toggle" type="button" aria-expanded={open} aria-controls="primary-nav"
-        aria-label={open ? 'Close menu' : 'Open menu'} onClick={() => setOpen(!open)}>
+      <button ref={menuToggle} className="menu-toggle" id="menu-toggle" type="button" aria-expanded={open} aria-controls="primary-nav"
+        aria-label={open ? 'Close menu' : 'Open menu'} onClick={() => open ? closeNavigation() : setOpen(true)}>
         {open ? <X size={23} /> : <Menu size={23} />}
       </button>
       <nav id="primary-nav" aria-label="Main navigation" className={open ? 'navigation is-open' : 'navigation'}>
-        {nav.map(([label, id]) => <a href={homeHref(basePath, homePage, id)} key={id} onClick={() => {
-          setOpen(false);
-          if (id === 'contact') resetEnquiry?.();
-        }}>{label}</a>)}
-        {editorialNav.map(({ label, path, section }) => <a key={path} href={siteHref(basePath, path)} aria-current={activeSection === section ? 'location' : undefined} onClick={() => setOpen(false)}>{label}</a>)}
+        {nav.map(([label, id]) => id === 'process' ? (
+          <details key={id} ref={visaDropdown} className="nav-visa-dropdown" onBlur={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget)) event.currentTarget.open = false;
+          }}>
+            <summary>Visa Guides <ChevronDown size={16} aria-hidden="true" /></summary>
+            <ul>
+              {visaNav.map(({ path, name, page }) => <li key={path}>
+                <a href={siteHref(basePath, path)} aria-current={activeVisa === page.route ? 'page' : undefined} onClick={closeNavigation}>{name}</a>
+              </li>)}
+            </ul>
+          </details>
+        ) : (
+          <a href={homeHref(basePath, homePage, id)} key={id} onClick={() => {
+            closeNavigation();
+            if (id === 'contact') resetEnquiry?.();
+          }}>{label}</a>
+        ))}
+        {editorialNav.map(({ label, path, section }) => <a key={path} href={siteHref(basePath, path)} aria-current={activeSection === section ? 'location' : undefined} onClick={closeNavigation}>{label}</a>)}
         <a href={launchUpdates ? '#launch-updates' : homeHref(basePath, homePage, 'contact')} className="button button-small" onClick={() => {
-          setOpen(false);
+          closeNavigation();
           resetEnquiry?.();
         }}>{launchUpdates ? 'Get launch updates' : 'Get Started'} <ArrowRight size={16} aria-hidden="true" /></a>
       </nav>
