@@ -4,7 +4,8 @@ import { brand, contact, nav, services, whatsappUrl } from './content';
 import type { ContentType } from './editorial/types';
 import { createVisaPages, visaGuides, type VisaRoute } from './visas/routes';
 
-const editorialNav = [{ label: 'Blog', path: '/blog/', section: 'blog' }, { label: 'Resources', path: '/resources/', section: 'resource' }] as const;
+const resourcesPath = '/resources/';
+const editorialFooterLinks = [{ label: 'Blog', path: '/blog/' }, { label: 'Resources', path: resourcesPath }];
 const visaNav = createVisaPages();
 
 export function siteHref(basePath: string, path: string) {
@@ -78,7 +79,7 @@ export function SiteHeader({ basePath, homePage = true, resetEnquiry, activeSect
             if (id === 'contact') resetEnquiry?.();
           }}>{label}</a>
         ))}
-        {editorialNav.map(({ label, path, section }) => <a key={path} href={siteHref(basePath, path)} aria-current={activeSection === section ? 'location' : undefined} onClick={closeNavigation}>{label}</a>)}
+        <a href={siteHref(basePath, resourcesPath)} aria-current={activeSection === 'resource' ? 'location' : undefined} onClick={closeNavigation}>Resources</a>
         <a href={launchUpdates ? '#launch-updates' : homeHref(basePath, homePage, 'contact')} className="button button-small" onClick={() => {
           closeNavigation();
           resetEnquiry?.();
@@ -96,7 +97,7 @@ export function SiteFooter({ basePath, year, homePage = true }: { basePath: stri
   return <footer className="shell footer">
     <div className="footer-grid">
       <div><Brand basePath={basePath} homePage={homePage} /><p className="footer-description">Personalised guidance for your UK visa application.</p></div>
-      <div><h2>Explore</h2>{nav.slice(1).map(([label, id]) => <a href={homeHref(basePath, homePage, id)} key={id}>{label}</a>)}{editorialNav.map(({ label, path }) => <a href={siteHref(basePath, path)} key={path}>{label}</a>)}</div>
+      <div><h2>Explore</h2>{nav.slice(1).map(([label, id]) => <a href={homeHref(basePath, homePage, id)} key={id}>{label}</a>)}{editorialFooterLinks.map(({ label, path }) => <a href={siteHref(basePath, path)} key={path}>{label}</a>)}</div>
       <div><h2>Visa services</h2>{services.map(({ id, title }) => <a href={siteHref(basePath, visaGuides[id].path)} key={id}>{title}</a>)}</div>
       <div><h2>Get in touch</h2>
         <p className="placeholder">Nairobi, Kenya<br />London, United Kingdom</p>
